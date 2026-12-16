@@ -1,0 +1,21 @@
+import { useEffect, useState } from 'react';
+
+/** useState backed by localStorage (preview-only; never used in compositions). */
+export function usePersistentState<T>(key: string, initial: T): [T, (v: T | ((p: T) => T)) => void] {
+  const [value, setValue] = useState<T>(() => {
+    try {
+      const raw = localStorage.getItem(key);
+      return raw ? { ...initial, ...JSON.parse(raw) } : initial;
+    } catch {
+      return initial;
+    }
+  });
+  useEffect(() => {
+    try {
+      localStorage.setItem(key, JSON.stringify(value));
+    } catch {
+      /* quota (e.g. large logo) — ignore */
+    }
+  }, [key, value]);
+  return [value, setValue];
+}

@@ -1,0 +1,73 @@
+name: Render videos
+
+# Renders both advertisements to H.264/AAC MP4 and attaches them as a
+# downloadable artifact. Run it from the GitHub app/site:
+#   Actions → Render videos → Run workflow
+# Optionally paste props JSON exported from the preview dashboard's editor.
+on:
+  workflow_dispatch:
+    inputs:
+      vault_props:
+        description: 'Optional props JSON for 01 — The Vault (from Edit → Export props JSON)'
+        required: false
+        default: ''
+      checkout_props:
+        description: 'Optional props JSON for 02 — Checkout'
+        required: false
+        default: ''
+      commit_renders:
+        description: 'Commit the MP4s to public/renders (enables the Download MP4 button on the deployed preview)'
+        type: boolean
+        default: false
+  push:
+    paths: ['src/**', 'public/sounds/**', 'scripts/generate-sounds.mjs']
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci # postinstall downloads Switzer from Fontshare
+      - run: npm run typecheck
+      - run: npm test
+      - run: npx remotion browser ensure
+      - name: Write props
+        env:
+          VAULT: ${{ github.event.inputs.vault_props }}
+          CHECKOUT: ${{ github.event.inputs.checkout_props }}
+        run: |
+          mkdir -p out
+          if [ -n "$VAULT" ]; then printf '%s' "$VAULT" > out/vault.json; else echo '{}' > out/vault.json; fi
+          if [ -n "$CHECKOUT" ]; then printf '%s' "$CHECKOUT" > out/checkout.json; else echo '{}' > out/checkout.json; fi
+      - name: Render 01 — The Vault
+        run: npx remotion render src/index.ts TheVault public/renders/zythex-the-vault.mp4 --props=out/vault.json
+      - name: Render 02 — Checkout
+        run: npx remotion render src/index.ts Checkout public/renders/zythex-checkout.mp4 --props=out/checkout.json
+      - name: Verify outputs
+        run: |
+          sudo apt-get install -y ffmpeg >/dev/null
+          for f in public/renders/*.mp4; do
+            ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate -show_entries format=duration -of compact "$f"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: zythex-motion-renders
+          path: public/renders/*.mp4
+          retention-days: 30
+      - name: Commit renders
+        if: ${{ github.event.inputs.commit_renders == 'true' }}
+        run: |
+          git config user.name "zythex-motion-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add public/renders/*.mp4
+          git commit -m "Render videos [skip ci]" || echo "No changes"
+          git push

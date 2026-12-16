@@ -1,0 +1,38 @@
+{
+  "name": "zythex-motion",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "typecheck": "tsc --noEmit",
+    "studio": "remotion studio src/index.ts",
+    "sounds": "node scripts/generate-sounds.mjs",
+    "render:vault": "remotion render src/index.ts TheVault public/renders/zythex-the-vault.mp4 --codec=h264 --audio-codec=aac --video-bitrate=16M --audio-bitrate=320k --pixel-format=yuv420p",
+    "render:checkout": "remotion render src/index.ts Checkout public/renders/zythex-checkout.mp4 --codec=h264 --audio-codec=aac --video-bitrate=16M --audio-bitrate=320k --pixel-format=yuv420p",
+    "render": "npm run render:vault && npm run render:checkout",
+    "stills": "node scripts/render-stills.mjs",
+    "test": "tsx scripts/verify-pricing.ts && tsx scripts/inspect-carousel.ts",
+    "postinstall": "node scripts/fetch-fonts.mjs",
+    "fonts": "node scripts/fetch-fonts.mjs"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.550",
+    "@remotion/player": "^4.0.550",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.550"
+  },
+  "devDependencies": {
+    "@remotion/bundler": "^4.0.550",
+    "@remotion/renderer": "^4.0.550",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "fflate": "^0.8.4",
+    "tsx": "^4.23.16",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.4"
+  }
+}
