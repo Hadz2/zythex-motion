@@ -13,6 +13,7 @@ import { computeBreakdown, fillTemplate } from '../utils/pricing';
 import { renderRichText } from '../utils/richText';
 import { fitFontSize } from '../utils/text';
 import { AudioManager } from '../components/AudioManager';
+import { styled, useTextStyle } from '../engine/textStyle';
 import { CameraZoom } from '../components/CameraZoom';
 import { CheckoutPanel, PANEL_W } from '../components/CheckoutPanel';
 import { Checkmark } from '../components/Checkmark';
@@ -27,7 +28,12 @@ const PANEL_TOP = 470;
 /** Approximate vertical centre of the panel's total row (zoom focus). */
 const TOTAL_Y = 1330;
 
-export const Checkout: React.FC<CheckoutProps> = (props) => {
+export const Checkout: React.FC<CheckoutProps & { __externalAudio?: boolean }> = (props) => {
+  const tsHook = useTextStyle('hook.headline');
+  const tsOff = useTextStyle('hook.off');
+  const tsL1 = useTextStyle('kinetic.line1');
+  const tsOutro = useTextStyle('outro.headline');
+  const tsSup = useTextStyle('outro.supporting');
   useBrandFonts();
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -76,7 +82,7 @@ export const Checkout: React.FC<CheckoutProps> = (props) => {
 
   return (
     <AbsoluteFill style={{ backgroundColor: c.offWhite, fontFamily: fontStack, overflow: 'hidden' }}>
-      <AudioManager events={events} mix={props.audio} />
+      {!props.__externalAudio && <AudioManager events={events} mix={props.audio} />}
 
       {/* Soft mint ambient lighting */}
       <AbsoluteFill
@@ -144,7 +150,7 @@ export const Checkout: React.FC<CheckoutProps> = (props) => {
         <CameraZoom scale={hookScale} focus={{ x: CX, y: 930 }} blur={hookBlur}>
           <AbsoluteFill style={{ opacity: hookOpacity, alignItems: 'center', transform: `translateY(${-14 * hookDrift}px)` }}>
             <div style={{ position: 'absolute', top: 440, width: '100%' }}>
-              <MaskedLine start={B.headline} split="words" stagger={4} duration={20} style={{ color: c.darkTeal, fontWeight: 900, fontSize: 92, letterSpacing: -2 }}>
+              <MaskedLine start={B.headline} split="words" stagger={4} duration={20} style={styled({ color: c.darkTeal, fontWeight: 900, fontSize: 92, letterSpacing: -2 }, tsHook)}>
                 {props.hook.headline}
               </MaskedLine>
             </div>
@@ -164,7 +170,7 @@ export const Checkout: React.FC<CheckoutProps> = (props) => {
               </MotionBlur>
             </div>
             <div style={{ position: 'absolute', top: 1170, width: '100%' }}>
-              <MaskedLine start={B.off} split="chars" stagger={3} duration={18} style={{ color: c.ink, fontWeight: 900, fontSize: 168, letterSpacing: 26 }}>
+              <MaskedLine start={B.off} split="chars" stagger={3} duration={18} style={styled({ color: c.ink, fontWeight: 900, fontSize: 168, letterSpacing: 26 }, tsOff)}>
                 {props.hook.off}
               </MaskedLine>
             </div>
@@ -180,7 +186,7 @@ export const Checkout: React.FC<CheckoutProps> = (props) => {
               <KineticTypography
                 start={B.line1}
                 line2Delay={B.line2 - B.line1}
-                line1={<span style={{ color: c.ink, fontWeight: 900, fontSize: l1Size, letterSpacing: -l1Size * 0.02, lineHeight: 1, whiteSpace: 'nowrap' }}>{line1}</span>}
+                line1={<span style={styled({ color: c.ink, fontWeight: 900, fontSize: l1Size, letterSpacing: -l1Size * 0.02, lineHeight: 1, whiteSpace: 'nowrap' }, tsL1)}>{line1}</span>}
                 line2={
                   <GradientText gradient={tealGradient} depthColor={c.deepOcean} depth={Math.round(l2Size * 0.03)} sheen={progress(frame, B.line2 + 18, B.line2 + 60, EASE.inOutSoft)} style={{ fontSize: l2Size, fontWeight: 900, letterSpacing: -l2Size * 0.03 }}>
                     {line2}
@@ -216,13 +222,13 @@ export const Checkout: React.FC<CheckoutProps> = (props) => {
             {fill(props.outro.headline)
               .split('\n')
               .map((ln, i) => (
-                <MaskedLine key={i} start={B.headline2 + i * 5} duration={22} split="words" stagger={3} style={{ color: c.ink, fontWeight: 900, fontSize: 74, letterSpacing: -1.6, lineHeight: 1.08 }}>
+                <MaskedLine key={i} start={B.headline2 + i * 5} duration={22} split="words" stagger={3} style={styled({ color: c.ink, fontWeight: 900, fontSize: 74, letterSpacing: -1.6, lineHeight: 1.08 }, tsOutro)}>
                   {ln}
                 </MaskedLine>
               ))}
             <div style={{ width: 110, height: 5, borderRadius: 3, background: c.primaryTeal, margin: '30px 0 26px', transform: `scaleX(${progress(frame, B.supporting - 6, B.supporting + 14, EASE.out)})` }} />
-            <div style={{ opacity: progress(frame, B.supporting, B.supporting + 16, EASE.linear), transform: `translateY(${(1 - progress(frame, B.supporting, B.supporting + 22, EASE.out)) * 18}px)`, color: c.darkTeal, fontWeight: 600, fontSize: 38 }}>
-              {renderRichText(fill(props.outro.supporting), { star: c.primaryTeal, underscore: c.primaryTeal })}
+            <div style={styled({ opacity: progress(frame, B.supporting, B.supporting + 16, EASE.linear), transform: `translateY(${(1 - progress(frame, B.supporting, B.supporting + 22, EASE.out)) * 18}px)`, color: c.darkTeal, fontWeight: 600, fontSize: 38 }, tsSup)}>
+              {renderRichText(fill(props.outro.supporting), { star: tsSup.highlight ?? c.primaryTeal, underscore: c.primaryTeal })}
             </div>
           </div>
           {/* Space for required disclosures */}

@@ -1,5 +1,6 @@
 import React from 'react';
 import { alpha } from '../utils/color';
+import { getTuning } from '../engine/tuning';
 
 /**
  * Sophisticated radial sunburst: fine low-contrast rays (repeating conic
@@ -14,6 +15,8 @@ export const RadialBurst: React.FC<{
   rays?: number;
   speed?: number;
 }> = ({ frame, intensity, center, rayColor, glowColor, rays = 36, speed = 0.06 }) => {
+  const g = getTuning().glow;
+  if (g !== 1) intensity = Math.min(1, intensity * g);
   if (intensity <= 0) return null;
   const step = 360 / rays;
   const rot = frame * speed;
@@ -60,7 +63,7 @@ export const LightRing: React.FC<{ frame: number; start: number; duration?: numb
   if (t < 0 || t > 1) return null;
   const e = 1 - Math.pow(1 - t, 3);
   const r = 60 + (maxRadius - 60) * e;
-  const o = (1 - t) * (1 - t) * Math.min(1, t * 8);
+  const o = Math.min(1, (1 - t) * (1 - t) * Math.min(1, t * 8) * getTuning().glow);
   return (
     <div
       style={{

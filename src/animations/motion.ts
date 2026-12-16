@@ -1,5 +1,7 @@
 import { interpolate, spring, type SpringConfig } from 'remotion';
 import { EASE, type EaseFn } from './easings';
+import { getTuning } from '../engine/tuning';
+import { VIDEO } from '../config/video';
 
 /** 0→1 progress between two frames with an easing curve (clamped). */
 export function progress(frame: number, start: number, end: number, ease: EaseFn = EASE.out): number {
@@ -26,16 +28,23 @@ export const SPRINGS = {
   smooth: { damping: 200, stiffness: 120, mass: 1 } satisfies Partial<SpringConfig>,
 };
 
-/** Spring that starts at `start` frame. Returns 0 before start. */
+/**
+ * Spring that starts at `start` frame. Returns 0 before start.
+ * Always evaluated at the design frame rate (60 fps) so springs keep their
+ * timing when the studio exports at 30 fps through time-remapping.
+ * Studio tuning: `spring` scales stiffness, `bounce` divides damping (1 = designed).
+ */
 export function springAt(
   frame: number,
   start: number,
-  fps: number,
+  _fps: number,
   config: Partial<SpringConfig> = SPRINGS.settle,
   durationInFrames?: number,
 ): number {
   if (frame < start) return 0;
-  return spring({ frame: frame - start, fps, config, durationInFrames });
+  const t = getTuning();
+  const cfg = t.spring === 1 && t.bounce === 1 ? config : { ...config, stiffness: (config.stiffness ?? 100) * t.spring, damping: (config.damping ?? 10) / t.bounce };
+  return spring({ frame: frame - start, fps: VIDEO.fps, config: cfg, durationInFrames });
 }
 
 /** Start frame for the i-th item in a staggered group. */

@@ -2,6 +2,7 @@ import React from 'react';
 import { useCurrentFrame, useVideoConfig } from 'remotion';
 import { EASE, type EaseFn } from '../animations/easings';
 import { progress, springAt, SPRINGS } from '../animations/motion';
+import { getTuning } from '../engine/tuning';
 
 /**
  * Line of text that rises through a clipping mask — the classic premium
@@ -21,6 +22,11 @@ export const MaskedLine: React.FC<{
   innerStyle?: React.CSSProperties;
 }> = ({ start, duration = 22, split = 'none', stagger = 2, ease = EASE.out, exitAt, exitDuration = 14, children, style, innerStyle }) => {
   const frame = useCurrentFrame();
+  const ts = getTuning().textSpeed;
+  if (ts !== 1) {
+    duration /= ts;
+    stagger /= ts;
+  }
   const parts = split === 'none' ? [children] : split === 'words' ? children.split(/(\s+)/) : children.split('');
   let visibleIndex = 0;
   return (

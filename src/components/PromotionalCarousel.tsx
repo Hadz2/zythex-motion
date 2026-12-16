@@ -3,7 +3,7 @@ import type { BrandColors } from '../config/brand';
 import type { CardContent } from '../config/vault';
 import { CAROUSEL } from '../config/vault';
 import { VIDEO } from '../config/video';
-import { PITCH, FEATURED_INDEX } from '../animations/carousel';
+import { makeCarousel, type CarouselModel } from '../animations/carousel';
 import { PromotionalCard } from './PromotionalCard';
 import { MotionBlur } from './MotionBlurTransition';
 
@@ -18,8 +18,10 @@ export function cardDepth(dx: number) {
   };
 }
 
-export function cardForIndex(i: number, cards: CardContent[], featured: CardContent): CardContent {
-  if (i === FEATURED_INDEX) return featured;
+const DEFAULT_MODEL = makeCarousel();
+
+export function cardForIndex(i: number, cards: CardContent[], featured: CardContent, featuredIndex = DEFAULT_MODEL.featuredIndex): CardContent {
+  if (i === featuredIndex) return featured;
   const len = Math.max(1, cards.length);
   return cards[(((i % len) + len) % len)] ?? featured;
 }
@@ -40,7 +42,11 @@ export const PromotionalCarousel: React.FC<{
   spread?: number;
   hideFeatured?: boolean;
   othersOpacity?: number;
-}> = ({ x, velocity, cards, featured, colors, dimOthers = 0, spread = 0, hideFeatured = false, othersOpacity = 1 }) => {
+  model?: CarouselModel;
+}> = ({ x, velocity, cards, featured, colors, dimOthers = 0, spread = 0, hideFeatured = false, othersOpacity = 1, model = DEFAULT_MODEL }) => {
+  const PITCH = model.pitch;
+  const FEATURED_INDEX = model.featuredIndex;
+  const cs = model.cardScale;
   const cx = VIDEO.width / 2;
   const first = Math.floor((x - cx - CAROUSEL.cardWidth) / PITCH);
   const last = Math.ceil((x + cx + CAROUSEL.cardWidth) / PITCH);
@@ -59,13 +65,13 @@ export const PromotionalCarousel: React.FC<{
           position: 'absolute',
           left: cx + dx + push - CAROUSEL.cardWidth / 2,
           top: CAROUSEL.centerY - CAROUSEL.cardHeight / 2 + d.y,
-          transform: `perspective(1600px) rotateY(${d.rotateY}deg) scale(${d.scale})`,
+          transform: `perspective(1600px) rotateY(${d.rotateY}deg) scale(${cs === 1 ? d.scale : d.scale * cs})`,
           opacity: isFeatured ? 1 : othersOpacity,
           zIndex: 100 - Math.round(Math.abs(dx) / 10),
         }}
       >
         <PromotionalCard
-          content={cardForIndex(i, cards, featured)}
+          content={cardForIndex(i, cards, featured, FEATURED_INDEX)}
           colors={colors}
           width={CAROUSEL.cardWidth}
           height={CAROUSEL.cardHeight}

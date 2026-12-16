@@ -5,7 +5,9 @@ import { CAROUSEL, VAULT_TIMING as T, type VaultProps } from '../config/vault';
 import { VIDEO } from '../config/video';
 import { EASE } from '../animations/easings';
 import { clamp01, progress, springAt, SPRINGS, tween } from '../animations/motion';
-import { carouselVelocity, carouselX } from '../animations/carousel';
+import { carouselFromTuning } from '../animations/carousel';
+import { useTuning } from '../engine/tuning';
+import { Offset, styled, useTextStyle } from '../engine/textStyle';
 import { vaultSoundEvents } from '../audio/vaultAudio';
 import { bannerSchedule, VAULT_BEATS } from '../animations/vaultChoreography';
 import { useBrandFonts } from '../utils/fonts';
@@ -32,12 +34,16 @@ const R = VAULT_BEATS;
 const PANEL = { width: 880, height: 820, centerY: 900, radius: 44, header: 132 };
 const BANNER_Y = PANEL.centerY + PANEL.height / 2 + 64;
 
-export const TheVault: React.FC<VaultProps> = (props) => {
+export const TheVault: React.FC<VaultProps & { __externalAudio?: boolean }> = (props) => {
   useBrandFonts();
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const c = props.brand.colors;
-  const events = useMemo(() => vaultSoundEvents(props.banners), [props.banners]);
+  const model = carouselFromTuning(useTuning());
+  const events = useMemo(() => vaultSoundEvents(props.banners, model), [props.banners, model]);
+  const tsKicker = useTextStyle('kicker');
+  const tsBanner = useTextStyle('banners');
+  const tsTagline = useTextStyle('outroTagline');
 
   // ── Camera: slow push-in through the whole spot, a nudge on impact, pull back for outro
   const camScale =
@@ -45,8 +51,8 @@ export const TheVault: React.FC<VaultProps> = (props) => {
   const shake = frame >= R.impact && frame < R.impact + 14 ? Math.sin((frame - R.impact) * 2.1) * 5 * Math.exp(-(frame - R.impact) / 4) : 0;
 
   // ── Carousel physics
-  const x = carouselX(frame);
-  const v = carouselVelocity(frame);
+  const x = model.x(frame);
+  const v = model.velocity(frame);
   const stripIn = springAt(frame, T.stripIn.start, fps, SPRINGS.heavy);
   const stripOpacity = progress(frame, T.stripIn.start, T.stripIn.start + 14, EASE.linear);
 
@@ -94,7 +100,7 @@ export const TheVault: React.FC<VaultProps> = (props) => {
 
   return (
     <AbsoluteFill style={{ backgroundColor: c.deepOcean, fontFamily: fontStack, overflow: 'hidden' }}>
-      <AudioManager events={events} mix={props.audio} />
+      {!props.__externalAudio && <AudioManager events={events} mix={props.audio} />}
 
       {/* Ambient dimensional lighting */}
       <AbsoluteFill
@@ -122,7 +128,7 @@ export const TheVault: React.FC<VaultProps> = (props) => {
 
         {/* Kicker above the carousel */}
         <div style={{ position: 'absolute', left: 0, right: 0, top: CAROUSEL.centerY - CAROUSEL.cardHeight / 2 - 150, opacity: 1 - kickerOut }}>
-          <MaskedLine start={T.stripIn.start + 4} split="words" stagger={3} style={{ color: c.softMint, fontWeight: 600, fontSize: 30, letterSpacing: 6, textTransform: 'uppercase' }}>
+          <MaskedLine start={T.stripIn.start + 4} split="words" stagger={3} style={styled({ color: c.softMint, fontWeight: 600, fontSize: 30, letterSpacing: 6, textTransform: 'uppercase' }, tsKicker)}>
             {props.kicker}
           </MaskedLine>
         </div>
@@ -140,6 +146,7 @@ export const TheVault: React.FC<VaultProps> = (props) => {
               spread={spread}
               hideFeatured={revealing}
               othersOpacity={othersOpacity}
+              model={model}
             />
           </div>
         )}
@@ -176,7 +183,7 @@ export const TheVault: React.FC<VaultProps> = (props) => {
         {/* Rotating information banner */}
         {frame >= R.panelContent && (
           <div style={{ position: 'absolute', left: CX - 400, top: BANNER_Y, opacity: 1 - progress(frame, T.outro.start, T.outro.start + 16, EASE.linear), transform: `translateY(${collapse * 40}px)` }}>
-            <InformationBanner items={bannerItems} background={`linear-gradient(180deg, ${c.white} 0%, ${c.softMint} 100%)`} textColor={c.deepOcean} accent={c.primaryTeal} width={800} />
+            <Offset ts={tsBanner}><InformationBanner items={bannerItems} background={`linear-gradient(180deg, ${c.white} 0%, ${c.softMint} 100%)`} textColor={tsBanner.color ?? c.deepOcean} accent={tsBanner.highlight ?? c.primaryTeal} width={800} /></Offset>
           </div>
         )}
       </CameraZoom>
@@ -188,7 +195,7 @@ export const TheVault: React.FC<VaultProps> = (props) => {
         </div>
         {props.outroTagline && (
           <div style={{ position: 'absolute', top: 1070 }}>
-            <MaskedLine start={T.outro.start + 44} style={{ color: c.softMint, fontWeight: 500, fontSize: 34, letterSpacing: 3 }}>
+            <MaskedLine start={T.outro.start + 44} style={styled({ color: c.softMint, fontWeight: 500, fontSize: 34, letterSpacing: 3 }, tsTagline)}>
               {props.outroTagline}
             </MaskedLine>
           </div>
@@ -209,6 +216,9 @@ export const TheVault: React.FC<VaultProps> = (props) => {
 /** Promotional panel face (header + headline + supporting). */
 const PromoPanel: React.FC<{ props: VaultProps; frame: number; visible: number; morph: number }> = ({ props, frame, visible, morph }) => {
   const c = props.brand.colors;
+  const tsHeader = useTextStyle('panel.header');
+  const tsHead = useTextStyle('panel.headline');
+  const tsSup = useTextStyle('panel.supporting');
   const start = R.panelContent;
   const headerIn = progress(frame, start - 10, start + 12, EASE.out);
   const sheen = progress(frame, start + 70, start + 120, EASE.inOutSoft);
@@ -241,7 +251,7 @@ const PromoPanel: React.FC<{ props: VaultProps; frame: number; visible: number; 
         }}
       >
         <span style={{ width: 16, height: 16, background: c.deepOcean, transform: `rotate(45deg) scale(${headerIn})` }} />
-        <MaskedLine start={start - 4} split="chars" stagger={1} duration={18} style={{ color: c.deepOcean, fontWeight: 900, fontSize: 46, letterSpacing: 7, textTransform: 'uppercase' }}>
+        <MaskedLine start={start - 4} split="chars" stagger={1} duration={18} style={styled({ color: c.deepOcean, fontWeight: 900, fontSize: 46, letterSpacing: 7, textTransform: 'uppercase' }, tsHeader)}>
           {props.panel.header}
         </MaskedLine>
         <span style={{ width: 16, height: 16, background: c.deepOcean, transform: `rotate(45deg) scale(${headerIn})` }} />
@@ -255,15 +265,15 @@ const PromoPanel: React.FC<{ props: VaultProps; frame: number; visible: number; 
           return (
             <div key={i} style={{ position: 'relative', overflow: 'hidden', paddingBottom: big ? 6 : 2 }}>
               <HeadlineLine frame={frame} start={start - 3 + i * 5} big={big}>
-                <span style={{ color: c.white, fontWeight: 900, fontSize: big ? 176 : 100, lineHeight: big ? 1.0 : 0.98, letterSpacing: big ? -6 : -2.5, whiteSpace: 'nowrap' }}>
-                  {renderRichText(line, { star: c.gold, underscore: c.brightAqua })}
+                <span style={styled({ color: c.white, fontWeight: 900, fontSize: big ? 176 : 100, lineHeight: big ? 1.0 : 0.98, letterSpacing: big ? -6 : -2.5, whiteSpace: 'nowrap' }, tsHead)}>
+                  {renderRichText(line, { star: tsHead.highlight ?? c.gold, underscore: c.brightAqua })}
                 </span>
               </HeadlineLine>
             </div>
           );
         })}
         <div style={{ width: 120, height: 4, borderRadius: 2, background: c.gold, margin: '30px 0 26px', transform: `scaleX(${progress(frame, start + 22, start + 40, EASE.out)})` }} />
-        <div style={{ opacity: progress(frame, start + 26, start + 42, EASE.linear), transform: `translateY(${(1 - progress(frame, start + 26, start + 46, EASE.out)) * 20}px)`, color: alpha(c.softMint, 0.88), fontWeight: 500, fontSize: 34, textAlign: 'center', lineHeight: 1.3 }}>
+        <div style={styled({ opacity: progress(frame, start + 26, start + 42, EASE.linear), transform: `translateY(${(1 - progress(frame, start + 26, start + 46, EASE.out)) * 20}px)`, color: alpha(c.softMint, 0.88), fontWeight: 500, fontSize: 34, textAlign: 'center', lineHeight: 1.3 }, tsSup)}>
           {props.panel.supporting}
         </div>
       </div>

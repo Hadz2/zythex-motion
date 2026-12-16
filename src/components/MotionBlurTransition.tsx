@@ -1,6 +1,8 @@
 import React, { useId } from 'react';
 import { EASE, type EaseFn } from '../animations/easings';
 import { progress } from '../animations/motion';
+import { useTuning } from '../engine/tuning';
+import { useQuality } from '../engine/quality';
 
 /**
  * Directional (anisotropic) motion blur using an SVG Gaussian filter.
@@ -19,9 +21,11 @@ export const MotionBlur: React.FC<{
   style?: React.CSSProperties;
 }> = ({ vx = 0, vy = 0, shutter = 0.4, max = 40, children, style }) => {
   const id = useId().replace(/:/g, '');
-  const bx = Math.min(max, Math.abs(vx) * shutter);
-  const by = Math.min(max, Math.abs(vy) * shutter);
-  const active = bx > 0.25 || by > 0.25;
+  const k = useTuning().motionBlur;
+  const quality = useQuality();
+  const bx = Math.min(max * k, Math.abs(vx) * shutter * k);
+  const by = Math.min(max * k, Math.abs(vy) * shutter * k);
+  const active = quality !== 'performance' && (bx > 0.25 || by > 0.25);
   return (
     <>
       {active && (

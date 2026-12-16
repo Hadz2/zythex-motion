@@ -1,6 +1,6 @@
 import type { SoundEvent } from '../components/AudioManager';
 import { VAULT_TIMING as T } from '../config/vault';
-import { computeTicks, V_MAX } from '../animations/carousel';
+import { makeCarousel, type CarouselModel } from '../animations/carousel';
 import { bannerSchedule, VAULT_BEATS } from '../animations/vaultChoreography';
 
 /**
@@ -8,7 +8,7 @@ import { bannerSchedule, VAULT_BEATS } from '../animations/vaultChoreography';
  * that draws the carousel, so every click lands on the frame a card gap
  * crosses the indicator.
  */
-export function vaultSoundEvents(banners: string[]): SoundEvent[] {
+export function vaultSoundEvents(banners: string[], model: CarouselModel = makeCarousel()): SoundEvent[] {
   const B = VAULT_BEATS;
   const ev: SoundEvent[] = [];
   ev.push({ frame: 0, sound: 'bedVault', bus: 'music', volume: 0.8, fadeOut: 30 });
@@ -18,8 +18,8 @@ export function vaultSoundEvents(banners: string[]): SoundEvent[] {
 
   // Ratchet ticks: louder + lower as the strip slows (each one more "readable")
   const variants = ['tickA', 'tickB', 'tickC'] as const;
-  for (const t of computeTicks()) {
-    const speed = Math.min(1, Math.abs(t.velocity) / V_MAX);
+  for (const t of model.ticks()) {
+    const speed = Math.min(1, Math.abs(t.velocity) / model.vMax);
     ev.push({ frame: t.frame, sound: variants[t.index % 3], volume: 0.55 + 0.4 * (1 - speed) });
   }
 

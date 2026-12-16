@@ -6,5 +6,5 @@ dist
 out
 # Switzer is licensed (ITF FFL) for our use but may not be redistributed via a
 # repository. scripts/fetch-fonts.mjs downloads it from Fontshare on install.
-public/fonts/*.woff2
+public/fonts/Switzer-*.woff2
 public/fonts/FFL.txt
