@@ -123,7 +123,7 @@ export const TheVault: React.FC<VaultProps & { __externalAudio?: boolean }> = (p
             opacity: pouchIn * pouchFade,
           }}
         >
-          <PouchSilhouette width={520} base={c.darkTeal} light={alpha(c.primaryTeal, 0.85)} markColor={c.softMint} opacity={0.42} />
+          <PouchSilhouette width={520} base={c.darkTeal} light={alpha(c.primaryTeal, 0.85)} markColor={c.softMint} opacity={0.42} logoSrc={props.brand.logoSrc} />
         </div>
 
         {/* Kicker above the carousel */}

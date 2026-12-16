@@ -16,6 +16,16 @@ export const SOUNDS = {
   outro: 'sounds/outro.wav',
   bedVault: 'sounds/bed-vault.wav',
   bedCheckout: 'sounds/bed-checkout.wav',
+  // Launch Case
+  unlock: 'sounds/unlock.wav',
+  lidOpen: 'sounds/lid-open.wav',
+  swishA: 'sounds/swish-a.wav',
+  swishB: 'sounds/swish-b.wav',
+  shimmer: 'sounds/shimmer.wav',
+  rewardReveal: 'sounds/reward-reveal.wav',
+  deepImpact: 'sounds/deep-impact.wav',
+  riserLong: 'sounds/riser-long.wav',
+  bedLaunch: 'sounds/bed-launch.wav',
 } as const;
 
 export type SoundId = keyof typeof SOUNDS;
@@ -26,6 +36,18 @@ export const SOUND_SECONDS: Record<SoundId, number> = {
   whoosh: 0.85, whooshShort: 0.45, whooshDeep: 1.1,
   impact: 1.6, pop: 0.14, popHigh: 0.14, chime: 1.4, select: 0.9,
   riser: 1.0, outro: 2.6, bedVault: 11.2, bedCheckout: 10.2,
+  unlock: 0.7, lidOpen: 1.3, swishA: 0.38, swishB: 0.38, shimmer: 1.9,
+  rewardReveal: 2.6, deepImpact: 2.6, riserLong: 1.5, bedLaunch: 15.2,
+};
+
+/** Per-track overrides applied by the editing studio. Empty = designed mix. */
+export type TrackSetting = {
+  volume?: number;
+  muted?: boolean;
+  /** Timing nudge in milliseconds (+ later, − earlier). */
+  offsetMs?: number;
+  /** Replacement audio (asset:<id>, URL or public path). */
+  src?: string | null;
 };
 
 export type AudioMix = {
@@ -36,6 +58,8 @@ export type AudioMix = {
   /** 0–1 sound-effects level. */
   sfx: number;
   muted: boolean;
+  /** Optional per-track settings (studio). */
+  tracks?: Record<string, TrackSetting | undefined>;
 };
 
 /** Balanced for phone speakers: effects on top, rhythm bed underneath. */

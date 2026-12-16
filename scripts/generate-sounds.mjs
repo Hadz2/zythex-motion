@@ -323,6 +323,158 @@ function bedCheckout() {
   return fades(normalize(b, 0.7), 20, 400);
 }
 
+
+// ───────────────────────────────────────────── Launch Case additions
+// (appended — the generators above are untouched, so existing files stay byte-identical)
+
+/** Latch release: two metallic snaps + spring ring + low clunk. */
+function unlock() {
+  const b = buf(0.7);
+  const rnd = mulberry32(501);
+  const bp = biquad(), bp2 = biquad();
+  const snap = (t) => {
+    const n = (rnd() * 2 - 1);
+    return bp(n, 'bp', 4200, 1.4) * env(t, 0.0002, 0.004) * 2.4 + bp2(n, 'bp', 1500, 1.1) * env(t, 0.0003, 0.012) * 1.1;
+  };
+  addMono(b, 0, 0.3, (t) => snap(t) + (Math.sin(TAU * 2210 * t) * 0.3 + Math.sin(TAU * 3170 * t) * 0.16) * env(t, 0.0004, 0.09)
+    + Math.sin(TAU * (120 + 90 * Math.exp(-t / 0.01)) * t) * env(t, 0.001, 0.045) * 0.8, -0.1);
+  addMono(b, 0.055, 0.4, (t) => snap(t) * 0.8 + Math.sin(TAU * 2640 * t) * 0.18 * env(t, 0.0004, 0.12), 0.12);
+  return fades(normalize(b, 0.82), 0.2, 40);
+}
+
+/** Lid opening: airy lift + soft weighted swing + hinge stop thump. */
+function lidOpen() {
+  const D = 1.3, b = buf(D);
+  const rnd = mulberry32(502);
+  const lp = biquad(), lpr = biquad(), bp = biquad();
+  let ph = 0;
+  for (let i = 0; i < b.L.length; i++) {
+    const t = i / SR, p = t / D;
+    const air = Math.sin(Math.min(1, p / 0.42) * Math.PI * 0.5) * Math.pow(Math.max(0, 1 - (p - 0.42) / 0.58), 1.8) * (p < 0.42 ? 1 : 1);
+    const n = rnd() * 2 - 1;
+    const cut = 300 + 2200 * Math.sin(Math.min(1, p / 0.45) * Math.PI * 0.5);
+    ph += (TAU * (58 + 30 * p)) / SR;
+    const body = Math.sin(ph) * env(t - 0.05, 0.12, 0.35) * 0.35;
+    const stopT = t - 0.5;
+    const thump = stopT > 0 ? (Math.sin(TAU * (75 + 60 * Math.exp(-stopT / 0.02)) * stopT) * env(stopT, 0.001, 0.09) * 0.8 + bp(n, 'bp', 900, 0.9) * env(stopT, 0.0005, 0.02) * 0.5) : 0;
+    b.L[i] = lp(n, 'lp', cut, 0.7) * air * 0.9 + body + thump;
+    b.R[i] = lpr(n, 'lp', cut * 1.05, 0.7) * air * 0.9 + body + thump;
+  }
+  return fades(normalize(b, 0.8), 4, 120);
+}
+
+/** Card swish: short, bright, airy. */
+const swish = (seed) => whoosh(0.38, 700, 5600, seed, 0.38);
+
+/** Shimmer: seeded cloud of high glassy grains over soft air. */
+function shimmer() {
+  const D = 1.9, b = buf(D);
+  const rnd = mulberry32(503);
+  const scale = [1760, 1975.5, 2349.3, 2637, 2960, 3520, 3951, 4698.6];
+  for (let k = 0; k < 34; k++) {
+    const at = 0.02 + Math.pow(rnd(), 1.4) * 1.2;
+    const f = scale[Math.floor(rnd() * scale.length)];
+    const pan = rnd() * 1.6 - 0.8;
+    addMono(b, at, 0.6, (t) => (Math.sin(TAU * f * t) + 0.3 * Math.sin(TAU * f * 2.01 * t)) * env(t, 0.003, 0.09 + rnd() * 0.0001), pan, 0.16);
+  }
+  const hp = biquad(), hpr = biquad();
+  for (let i = 0; i < b.L.length; i++) {
+    const t = i / SR, a = Math.sin(Math.min(1, t / 0.5) * Math.PI * 0.5) * Math.exp(-Math.max(0, t - 0.5) / 0.4) * 0.12;
+    b.L[i] += hp(rnd() * 2 - 1, 'hp', 7000, 0.7) * a;
+    b.R[i] += hpr(rnd() * 2 - 1, 'hp', 7000, 0.7) * a;
+  }
+  return fades(normalize(b, 0.6), 2, 300);
+}
+
+/** Reward reveal: bright major swell + rising bell motif + sub bloom. */
+function rewardReveal() {
+  const D = 2.6, b = buf(D);
+  [261.63, 329.63, 392.0, 493.88, 587.33].forEach((f, k) => {
+    const lp = biquad();
+    let ph = 0;
+    addMono(b, 0, D, (t) => {
+      ph += (TAU * f * (1 + 0.002 * Math.sin(TAU * 0.9 * t + k))) / SR;
+      const saw = 2 * ((ph / TAU) % 1) - 1;
+      return lp(saw, 'lp', 900 + 2600 * env(t, 0.25, 0.8), 0.6) * env(t, 0.12, 1.1) * 0.14;
+    }, (k - 2) * 0.28);
+  });
+  [[0.0, 1046.5], [0.09, 1318.5], [0.18, 1568.0], [0.27, 2093.0]].forEach(([s, f], i) => addMono(b, 0.04 + s, 2.0, (t) => bell(t, f, 0.75), (i - 1.5) * 0.25, 0.32));
+  let ph = 0;
+  addMono(b, 0, 1.4, (t) => { ph += (TAU * (65.4 + 20 * Math.exp(-t / 0.05))) / SR; return Math.sin(ph) * env(t, 0.004, 0.45) * 0.55; });
+  return fades(normalize(b, 0.8), 1, 400);
+}
+
+/** Deep impact: lower, longer boom with a saturated layer for small speakers. */
+function deepImpact() {
+  const D = 2.6, b = buf(D);
+  const rnd = mulberry32(504);
+  const lp = biquad(), lpr = biquad(), bp = biquad();
+  let phase = 0;
+  for (let i = 0; i < b.L.length; i++) {
+    const t = i / SR;
+    const f = 34 + 80 * Math.exp(-t / 0.09);
+    phase += (TAU * f) / SR;
+    const sub = Math.sin(phase) * env(t, 0.003, 0.7);
+    const harm = softClip(Math.sin(phase) * 3, 3) * env(t, 0.002, 0.22) * 0.32;
+    const n = rnd() * 2 - 1;
+    const crack = bp(n, 'bp', 1400, 0.7) * env(t, 0.0005, 0.025) * 1.3;
+    const tailL = lp(n, 'lp', 260 + 500 * Math.exp(-t / 0.3), 0.7) * env(t, 0.02, 0.8) * 0.5;
+    const tailR = lpr(rnd() * 2 - 1, 'lp', 260 + 500 * Math.exp(-t / 0.3), 0.7) * env(t, 0.02, 0.8) * 0.5;
+    b.L[i] = softClip(sub + harm + crack + tailL, 1.25);
+    b.R[i] = softClip(sub + harm + crack + tailR, 1.25);
+  }
+  return fades(normalize(b, 0.88), 0.3, 500);
+}
+
+/** Long riser (≈1.5 s): filtered noise + gliding tone + accelerating tremolo. */
+function riserLong(seconds = 1.5) {
+  const b = buf(seconds);
+  const rnd = mulberry32(505);
+  const bp = biquad(), bpr = biquad();
+  let ph = 0, ph2 = 0, trem = 0;
+  for (let i = 0; i < b.L.length; i++) {
+    const t = i / SR, p = t / seconds;
+    const a = Math.pow(p, 2.0);
+    trem += (TAU * (4 + 22 * p * p)) / SR;
+    const tr = 0.75 + 0.25 * Math.sin(trem);
+    ph += (TAU * (180 + 720 * p * p)) / SR;
+    ph2 += (TAU * (270 + 1080 * p * p)) / SR;
+    const tone = (Math.sin(ph) + 0.5 * Math.sin(ph2)) * 0.09 * a * tr;
+    const n = rnd() * 2 - 1;
+    b.L[i] = bp(n, 'bp', 300 + 6200 * p * p, 1.1) * a * tr + tone;
+    b.R[i] = bpr(n, 'bp', 320 + 6400 * p * p, 1.1) * a * tr + tone;
+  }
+  return fades(normalize(b, 0.72), 5, 12);
+}
+
+/** Launch bed (15.2 s): sections follow the ad's scene timing. */
+function bedLaunch() {
+  const D = 15.2, beat = 0.45; // ≈133 BPM
+  const b = buf(D);
+  const cutoff = (t) =>
+    t < 1.8 ? 500 + 300 * (t / 1.8)
+      : t < 3.6 ? 1500
+        : t < 5.0 ? 1500 - 900 * ((t - 3.6) / 1.4)
+          : t < 7.8 ? 600 + 1400 * ((t - 5.0) / 2.8)
+            : t < 12.5 ? 2100
+              : 2100 - 1500 * ((t - 12.5) / 2.7);
+  pad(b, 0, D, [110.0, 164.81, 196.0, 246.94, 329.63], cutoff, 0.085); // Am(add9) colour
+  const arp = [440.0, 523.25, 659.25, 783.99, 659.25, 523.25];
+  for (let t = 0; t < D - 0.3; t += beat / 2) {
+    const i = Math.round(t / (beat / 2));
+    const hook = t < 1.8, bogo = t >= 1.8 && t < 3.6, antic = t >= 3.6 && t < 5.0, kase = t >= 5.0 && t < 7.8;
+    const show = t >= 7.8 && t < 12.5;
+    if (hook && i % 2 === 0) kick(b, t, 0.35);
+    if (bogo && i % 2 === 0) kick(b, t, 0.55);
+    if (kase && i % 4 === 0 && t > 6.0) kick(b, t, 0.45);
+    if (show && i % 2 === 0) kick(b, t, 0.55);
+    if ((hook || bogo || show) && i % 2 === 1) hat(b, t, show ? 0.12 : 0.08, 700 + i);
+    if (antic && i % 1 === 0) hat(b, t, 0.03 + 0.08 * ((t - 3.6) / 1.4), 800 + i, i % 2 ? 0.3 : -0.3);
+    if (show && i % 2 === 1) pluck(b, t, arp[(i >> 1) % arp.length], 0.06, i % 4 === 1 ? 0.35 : -0.35);
+  }
+  return fades(normalize(b, 0.7), 20, 600);
+}
+
 // ───────────────────────────────────────────── write everything
 console.log('Generating original sound design → public/sounds');
 writeWav('tick-a.wav', tick(1.0, 11));
@@ -341,4 +493,13 @@ writeWav('riser.wav', riser(1.0));
 writeWav('outro.wav', outroSting());
 writeWav('bed-vault.wav', bedVault());
 writeWav('bed-checkout.wav', bedCheckout());
+writeWav('unlock.wav', unlock());
+writeWav('lid-open.wav', lidOpen());
+writeWav('swish-a.wav', swish(601));
+writeWav('swish-b.wav', swish(602));
+writeWav('shimmer.wav', shimmer());
+writeWav('reward-reveal.wav', rewardReveal());
+writeWav('deep-impact.wav', deepImpact());
+writeWav('riser-long.wav', riserLong(1.5));
+writeWav('bed-launch.wav', bedLaunch());
 console.log('Done.');

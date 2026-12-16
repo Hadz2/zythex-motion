@@ -55,19 +55,16 @@ type LogoProps = {
 
 export const Logo: React.FC<LogoProps> = ({ brand, color, size, onDark = true, layout = 'horizontal', showLabs = true, draw = 1, wordReveal = 1, style }) => {
   if (brand.logoSrc) {
+    // Official artwork (a wordmark). Revealed with a left→right wipe + rise so
+    // the brand mark is never redrawn or re-typeset.
+    const src = !onDark && brand.logoOnLightSrc ? brand.logoOnLightSrc : brand.logoSrc;
+    const tint = onDark && brand.tintLogoOnDark && src === brand.logoSrc && !/white/i.test(src) ? 'brightness(0) invert(1)' : undefined;
+    const h = layout === 'horizontal' ? size * 0.88 : size * 0.72;
+    const wipe = Math.min(1, Math.max(0, Math.max(draw, wordReveal) * 1.08));
     return (
-      <Img
-        src={resolveAsset(brand.logoSrc)}
-        style={{
-          height: size * 1.1,
-          width: 'auto',
-          maxWidth: size * 6,
-          objectFit: 'contain',
-          filter: onDark && brand.tintLogoOnDark ? 'brightness(0) invert(1)' : undefined,
-          opacity: Math.min(1, draw * 1.5),
-          ...style,
-        }}
-      />
+      <div style={{ display: 'inline-block', clipPath: `inset(-10% ${(1 - wipe) * 100}% -10% 0)`, transform: `translateY(${(1 - Math.min(1, draw * 1.4)) * size * 0.12}px)`, ...style }}>
+        <Img src={resolveAsset(src)} style={{ height: h, width: 'auto', maxWidth: size * 6, objectFit: 'contain', display: 'block', filter: tint, opacity: Math.min(1, draw * 2) }} />
+      </div>
     );
   }
   const letters = brand.brandName.toUpperCase().split('');

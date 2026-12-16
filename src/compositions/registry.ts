@@ -3,6 +3,8 @@ import { CHECKOUT_TIMING, DEFAULT_CHECKOUT } from '../config/checkout';
 import { DEFAULT_VAULT, VAULT_TIMING } from '../config/vault';
 import { TheVault } from './TheVault';
 import { Checkout } from './Checkout';
+import { LaunchCase } from './LaunchCase/LaunchCase';
+import { DEFAULT_LAUNCH, LAUNCH_TIMING } from './LaunchCase/config';
 
 /**
  * Single source of truth for every advertisement: used by the Remotion
@@ -29,6 +31,16 @@ export const ADS = [
     durationInFrames: CHECKOUT_TIMING.duration,
     defaultProps: DEFAULT_CHECKOUT,
     renderFile: 'renders/zythex-checkout.mp4',
+  },
+  {
+    id: 'LaunchCase',
+    number: '03',
+    title: 'The Launch Case',
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    component: LaunchCase as React.FC<any>,
+    durationInFrames: LAUNCH_TIMING.duration,
+    defaultProps: DEFAULT_LAUNCH,
+    renderFile: 'renders/zythex-launch-case.mp4',
   },
 ] as const;
 

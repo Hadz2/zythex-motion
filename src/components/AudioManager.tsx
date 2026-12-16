@@ -1,5 +1,6 @@
 import React from 'react';
-import { Audio, Sequence, staticFile, useVideoConfig } from 'remotion';
+import { Audio, Sequence, useVideoConfig } from 'remotion';
+import { resolveAsset } from '../utils/assets';
 import { SOUNDS, SOUND_SECONDS, type AudioMix, type SoundId } from '../config/audio';
 
 export type SoundEvent = {
@@ -14,6 +15,8 @@ export type SoundEvent = {
   fadeOut?: number;
   /** Optional hard cut length (frames); defaults to the file length. */
   length?: number;
+  /** Track id — groups events for per-track volume / mute / timing / replacement. */
+  track?: string;
 };
 
 /**
@@ -26,17 +29,21 @@ export const AudioManager: React.FC<{ events: SoundEvent[]; mix: AudioMix }> = (
   return (
     <>
       {events.map((e, i) => {
-        const fileFrames = Math.ceil(SOUND_SECONDS[e.sound] * fps);
-        const len = Math.max(1, Math.min(e.length ?? fileFrames, durationInFrames - e.frame));
-        if (e.frame >= durationInFrames || len <= 0) return null;
+        const tr = e.track ? mix.tracks?.[e.track] : undefined;
+        if (tr?.muted) return null;
+        const at = tr?.offsetMs ? Math.round(e.frame + (tr.offsetMs / 1000) * fps) : e.frame;
+        if (at < 0) return null;
+        const fileFrames = tr?.src ? durationInFrames : Math.ceil(SOUND_SECONDS[e.sound] * fps);
+        const len = Math.max(1, Math.min(e.length ?? fileFrames, durationInFrames - at));
+        if (at >= durationInFrames || len <= 0) return null;
         const bus = e.bus === 'music' ? mix.music : mix.sfx;
-        const base = Math.max(0, Math.min(1, (e.volume ?? 1) * bus * mix.master));
+        const base = Math.max(0, Math.min(1, (e.volume ?? 1) * (tr?.volume ?? 1) * bus * mix.master));
         if (base <= 0.001) return null;
         const fade = e.fadeOut ?? 0;
         return (
-          <Sequence key={`${e.sound}-${e.frame}-${i}`} from={e.frame} durationInFrames={len} layout="none" name={`♪ ${e.sound}`}>
+          <Sequence key={`${e.sound}-${e.frame}-${i}`} from={at} durationInFrames={len} layout="none" name={`♪ ${e.track ?? e.sound}`}>
             <Audio
-              src={staticFile(SOUNDS[e.sound])}
+              src={tr?.src ? resolveAsset(tr.src) : resolveAsset(SOUNDS[e.sound])}
               volume={(f) => (fade > 0 && f > len - fade ? base * Math.max(0, (len - f) / fade) : base)}
             />
           </Sequence>

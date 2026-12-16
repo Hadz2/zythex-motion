@@ -66,6 +66,8 @@ export type BrandSettings = {
    * or a data: URL from the preview editor). `null` = built-in placeholder.
    */
   logoSrc: string | null;
+  /** Optional variant for light backgrounds (e.g. the teal wordmark). */
+  logoOnLightSrc?: string | null;
   /** Force a custom logo to pure white on dark backgrounds. */
   tintLogoOnDark: boolean;
   brandName: string;
@@ -73,7 +75,10 @@ export type BrandSettings = {
 
 export const DEFAULT_BRAND: BrandSettings = {
   colors: DEFAULT_COLORS,
-  logoSrc: null,
+  // Official Zythex Labs wordmarks (from zythexlabs.com). Set logoSrc to null
+  // to fall back to the built-in placeholder mark.
+  logoSrc: 'brand/logos/zythex-white.svg',
+  logoOnLightSrc: 'brand/logos/zythex-teal.svg',
   tintLogoOnDark: true,
   brandName: 'ZYTHEX',
 };

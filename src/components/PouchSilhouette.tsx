@@ -1,11 +1,13 @@
 import React from 'react';
+import { Img } from 'remotion';
 import { LogoMark } from './Logo';
+import { resolveAsset } from '../utils/assets';
 
 /**
  * Stylised, low-contrast stand-up pouch — a branded product silhouette that
  * sits behind the carousel. Replace with a product render via public/images.
  */
-export const PouchSilhouette: React.FC<{ width: number; base: string; light: string; markColor: string; opacity?: number }> = ({ width, base, light, markColor, opacity = 1 }) => {
+export const PouchSilhouette: React.FC<{ width: number; base: string; light: string; markColor: string; opacity?: number; logoSrc?: string | null }> = ({ width, base, light, markColor, opacity = 1, logoSrc }) => {
   const h = width * 1.4;
   return (
     <div style={{ position: 'relative', width, height: h, opacity }}>
@@ -44,7 +46,11 @@ export const PouchSilhouette: React.FC<{ width: number; base: string; light: str
         <rect x="92" y="200" width="216" height="180" rx="18" fill="#fff" opacity="0.04" />
       </svg>
       <div style={{ position: 'absolute', left: '50%', top: '43%', transform: 'translate(-50%, -50%)', opacity: 0.22 }}>
-        <LogoMark size={width * 0.24} color={markColor} strokeWidth={6} />
+        {logoSrc ? (
+          <Img src={resolveAsset(logoSrc)} style={{ width: width * 0.56, height: 'auto', display: 'block', filter: 'brightness(0) invert(1)' }} />
+        ) : (
+          <LogoMark size={width * 0.24} color={markColor} strokeWidth={6} />
+        )}
       </div>
     </div>
   );
