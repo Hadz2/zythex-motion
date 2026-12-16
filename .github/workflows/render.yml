@@ -1,26 +1,30 @@
 name: Render videos
 
-# Renders both advertisements to H.264/AAC MP4 and attaches them as a
+# Renders all three advertisements to H.264/AAC MP4 and attaches them as a
 # downloadable artifact. Run it from the GitHub app/site:
 #   Actions → Render videos → Run workflow
-# Optionally paste props JSON exported from the preview dashboard's editor.
+# Optionally paste the "props" object from an exported Motion Studio project file.
 on:
   workflow_dispatch:
     inputs:
       vault_props:
-        description: 'Optional props JSON for 01 — The Vault (from Edit → Export props JSON)'
+        description: 'Optional props JSON for 01 — The Vault (the "props" object of a Motion Studio project file)'
         required: false
         default: ''
       checkout_props:
         description: 'Optional props JSON for 02 — Checkout'
         required: false
         default: ''
+      launch_props:
+        description: 'Optional props JSON for 03 — The Launch Case'
+        required: false
+        default: ''
       commit_renders:
-        description: 'Commit the MP4s to public/renders (enables the Download MP4 button on the deployed preview)'
+        description: 'Commit the MP4s to public/renders (updates the default renders in the repository)'
         type: boolean
         default: false
   push:
-    paths: ['src/**', 'public/sounds/**', 'scripts/generate-sounds.mjs']
+    paths: ['src/**', 'public/sounds/**', 'public/brand/**', 'scripts/generate-sounds.mjs']
     branches: [main]
 
 permissions:
@@ -44,14 +48,18 @@ jobs:
         env:
           VAULT: ${{ github.event.inputs.vault_props }}
           CHECKOUT: ${{ github.event.inputs.checkout_props }}
+          LAUNCH: ${{ github.event.inputs.launch_props }}
         run: |
           mkdir -p out
           if [ -n "$VAULT" ]; then printf '%s' "$VAULT" > out/vault.json; else echo '{}' > out/vault.json; fi
           if [ -n "$CHECKOUT" ]; then printf '%s' "$CHECKOUT" > out/checkout.json; else echo '{}' > out/checkout.json; fi
+          if [ -n "$LAUNCH" ]; then printf '%s' "$LAUNCH" > out/launch.json; else echo '{}' > out/launch.json; fi
       - name: Render 01 — The Vault
         run: npx remotion render src/index.ts TheVault public/renders/zythex-the-vault.mp4 --props=out/vault.json
       - name: Render 02 — Checkout
         run: npx remotion render src/index.ts Checkout public/renders/zythex-checkout.mp4 --props=out/checkout.json
+      - name: Render 03 — The Launch Case
+        run: npx remotion render src/index.ts LaunchCase public/renders/zythex-launch-case.mp4 --props=out/launch.json
       - name: Verify outputs
         run: |
           sudo apt-get install -y ffmpeg >/dev/null

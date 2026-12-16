@@ -8,3 +8,4 @@ out
 # repository. scripts/fetch-fonts.mjs downloads it from Fontshare on install.
 public/fonts/Switzer-*.woff2
 public/fonts/FFL.txt
+public/jobs/

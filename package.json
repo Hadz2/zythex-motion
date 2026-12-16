@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --port 4173",
     "typecheck": "tsc --noEmit",
     "studio": "remotion studio src/index.ts",
     "sounds": "node scripts/generate-sounds.mjs",
@@ -15,6 +16,7 @@
     "render": "npm run render:vault && npm run render:checkout && npm run render:launch",
     "stills": "node scripts/render-stills.mjs",
     "test": "tsx scripts/verify-pricing.ts && tsx scripts/inspect-carousel.ts",
+    "test:e2e": "node tests/studio.e2e.cjs",
     "postinstall": "node scripts/fetch-fonts.mjs",
     "fonts": "node scripts/fetch-fonts.mjs",
     "regression": "node scripts/regression-stills.mjs out/after"

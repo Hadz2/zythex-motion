@@ -20,6 +20,15 @@ const P: Record<string, React.ReactNode> = {
   speed: <path d="M12 13.5 16 9M4.5 17a8.5 8.5 0 1 1 15 0" />,
   safe: <path d="M5 5h14v14H5zM9 9h6v6H9z" />,
   chevron: <path d="m7 10 5 5 5-5" />,
+  prevScene: <path d="M18 6 12 12l6 6M11 6 5 12l6 6" />,
+  nextScene: <path d="m6 6 6 6-6 6M13 6l6 6-6 6" />,
+  quality: <path d="M4 18h16M7 14l3-4 3 3 4-6" />,
+  undo: <path d="M9 7 4 12l5 5M4 12h10a6 6 0 0 1 0 12" transform="scale(1 .8) translate(0 -1)" />,
+  redo: <path d="m15 7 5 5-5 5M20 12H10a6 6 0 0 0 0 12" transform="scale(1 .8) translate(0 -1)" />,
+  back: <path d="M15 5 8 12l7 7" />,
+  plus: <path d="M12 5v14M5 12h14" />,
+  copy: <path d="M9 9h10v10H9zM5 15V5h10" />,
+  lock: <path d="M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3" />,
 };
 
 export const Icon: React.FC<{ name: keyof typeof P | string; size?: number }> = ({ name, size = 22 }) => (

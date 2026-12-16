@@ -1,0 +1,75 @@
+name: Render studio export
+
+# Triggered by the dashboard's EXPORT VIDEO button (via the GitHub API, using
+# the fine-grained token the user stored on their own device). It renders the
+# job committed to the `render-jobs` branch through the "Studio" composition —
+# the same composition the dashboard preview uses — and commits output.mp4
+# next to the job so the dashboard can download it.
+run-name: Render ${{ inputs.job_id }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      job_id:
+        description: 'Job folder under render-jobs/ on the render-jobs branch'
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: render-job-${{ inputs.job_id }}
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Validate job id
+        env:
+          JOB: ${{ inputs.job_id }}
+        run: |
+          if [[ ! "$JOB" =~ ^[a-z0-9][a-z0-9-]{5,62}$ ]]; then echo "Invalid job id"; exit 1; fi
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx remotion browser ensure
+      - run: sudo apt-get install -y ffmpeg >/dev/null
+      - name: Fetch job from render-jobs branch
+        env:
+          JOB: ${{ inputs.job_id }}
+        run: |
+          git fetch --depth=1 origin render-jobs
+          mkdir -p "public/jobs/$JOB"
+          git archive FETCH_HEAD "render-jobs/$JOB" | tar -x -C /tmp
+          cp -R "/tmp/render-jobs/$JOB/." "public/jobs/$JOB/"
+          ls -la "public/jobs/$JOB"
+      - name: Render
+        env:
+          JOB: ${{ inputs.job_id }}
+        run: npx tsx scripts/render-job.ts "$JOB"
+      - name: Publish output to render-jobs branch
+        env:
+          JOB: ${{ inputs.job_id }}
+        run: |
+          git config user.name "zythex-motion-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git worktree add /tmp/jobs-branch FETCH_HEAD
+          cd /tmp/jobs-branch
+          git checkout -B render-jobs
+          mkdir -p "render-jobs/$JOB"
+          cp "$GITHUB_WORKSPACE/out/jobs/$JOB/output.mp4" "render-jobs/$JOB/output.mp4"
+          cp "$GITHUB_WORKSPACE/out/jobs/$JOB/result.json" "render-jobs/$JOB/result.json"
+          git add "render-jobs/$JOB"
+          git commit -m "Render output $JOB [skip ci]"
+          for i in 1 2 3 4; do git push origin render-jobs && break; git pull --rebase origin render-jobs; sleep $((i*3)); done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ inputs.job_id }}
+          path: out/jobs/${{ inputs.job_id }}/output.mp4
+          retention-days: 14

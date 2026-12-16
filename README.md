@@ -1,21 +1,24 @@
 # Zythex Motion
 
-Motion-graphics production project for **Zythex Labs**: two vertical (9:16) advertisements built with
-**Remotion + React + TypeScript**, plus a mobile-first preview dashboard (Remotion Player) you can deploy to Vercel.
+Motion-graphics production project for **Zythex Labs**. It contains three vertical (9:16) advertisements built with
+**Remotion + React + TypeScript** and **Zythex Motion Studio**, a mobile-first editor you can use from an iPhone.
 
-This is a standalone project. It does not touch the Zythex Labs production website.
+This is a standalone project. It does not touch the Zythex Labs website or its live promotion configuration.
 
 | # | Composition | Length | Frames @ 60 fps |
 |---|-------------|--------|-----------------|
-| 01 | `TheVault` — promotional card carousel → featured offer | 11.00 s | 660 |
-| 02 | `Checkout` — new-customer offer → animated checkout → brand outro | 10.00 s | 600 |
+| 01 | `TheVault`: promotional card carousel → featured offer | 11.00 s | 660 |
+| 02 | `Checkout`: new-customer offer → animated checkout → brand outro | 10.00 s | 600 |
+| 03 | `LaunchCase`: "The Launch Case" case opening → nine rewards → top reward | 15.00 s | 900 |
 
-Output: 1080 × 1920, 60 fps, H.264 (16 Mbps, High profile, yuv420p) + AAC 320 kbps. No watermarks or borders.
+Masters are 1080 × 1920 at 60 fps, H.264 (High, yuv420p) with AAC 320 kbps audio. There are no watermarks.
 
-> **All copy, prices and offer terms are demonstration placeholders.** Replace them with approved
-> promotional details before publishing (see *Editing content*). The ads make no claims about testing,
-> purity, shipping, benefits, reviews or certifications, and the carousel shows a featured offer.
-> It does not tell the viewer they have won anything.
+> **03 — The Launch Case is a DRAFT.** The ad says *every case includes BOGO* and shows reward 9 as
+> **BOGO + $800 Store Credit**. On 2026-12-16 the live website listed reward 9 as **$800 Store Credit** (no BOGO).
+> The studio flags this mismatch and shows a DRAFT banner until you set **Export → Promotion & terms → Promotion
+> status** to *Approved*. Do that only after the live reward configuration and the official terms match the ad.
+> The ad never says the viewer has won anything. The top reward is shown as *possible, not guaranteed*.
+> No probabilities, eligibility rules, entry methods or deadlines were invented: those fields are empty for you to fill in.
 
 ---
 
@@ -23,59 +26,155 @@ Output: 1080 × 1920, 60 fps, H.264 (16 Mbps, High profile, yuv420p) + AAC 320 k
 
 ```bash
 npm install          # also downloads the Switzer font from Fontshare (postinstall)
-npm run dev          # preview dashboard → http://localhost:5173 (open on your phone via the LAN URL)
-npm run studio       # Remotion Studio (desktop timeline editor)
-npm run render       # renders both MP4s to public/renders/
+npm run dev          # Motion Studio → http://localhost:5173 (on your phone, open the LAN URL)
+npm run studio       # Remotion Studio (desktop timeline)
+npm run render       # renders the three default MP4s to public/renders/
 ```
-
-Other scripts:
 
 | Script | What it does |
 |--------|--------------|
-| `npm run render:vault` / `render:checkout` | Render one advertisement |
-| `npm run stills` | Render QA frames from every scene to `out/stills/` |
-| `npm run sounds` | Regenerate all sound effects (deterministic) |
+| `npm run render:vault` / `render:checkout` / `render:launch` | Render one advertisement |
+| `npm run build` | Typecheck + production build of Motion Studio |
 | `npm test` | Pricing assertions + carousel physics report |
-| `npm run typecheck` / `npm run build` | TypeScript check / production build of the dashboard |
-
-Render with edited content: export props from the dashboard (Edit → **Export props JSON**), then
-`npx remotion render src/index.ts Checkout out.mp4 --props=Checkout.props.json`.
+| `npm run test:e2e` | Browser test of the studio at iPhone size (run `npm run build && npm run preview` first) |
+| `npm run regression` | Render reference stills of the originals (compare against a baseline) |
+| `npx tsx scripts/studio-regression.ts out/x` | Check that the Studio engine renders the untouched originals pixel-identically |
+| `npm run sounds` | Regenerate every sound effect (deterministic) |
 
 ---
 
-## Rendering from your phone (GitHub Actions)
+## Motion Studio (the editor)
 
-1. Open the repository on GitHub → **Actions** → **Render videos** → **Run workflow**.
-2. Optional: paste the props JSON exported from the dashboard into the input fields.
-   Leave them empty to render the defaults.
-3. Optional: tick **commit_renders** to commit the MP4s into `public/renders/`. The deployed dashboard's
-   **Download MP4** button then works.
-4. When the run finishes (~5–8 min), download **zythex-motion-renders** from the run's *Artifacts* section.
+Open the deployed site, or `npm run dev`, on your iPhone. Add it to your Home Screen (Share → *Add to Home Screen*)
+to use it full-screen.
 
-The workflow also runs on pushes to `main` that change `src/`. `ci.yml` runs tests and the build on other branches.
+**Library.** The three advertisements are **protected originals**. You can edit them and reset them, but you can't
+delete them. Tap **Duplicate** to make a variation, which appears under *My projects*.
 
-## Deploying the preview to Vercel
+**Preview and timeline.** Play/pause (or tap the video), frame stepping, previous/next scene, scene markers on the
+scrubber, speeds 0.25 / 0.5 / 0.75 / 1 / 1.5 / 2×, mute, safe-zone overlay and full screen. The preview-quality
+selector (*Perf. / Balanced / Full*) only lightens effects in the preview (blur, grain, glows). Exports always
+render at full quality.
+
+**EDIT AD** opens the editor under the preview, so every change shows live:
+
+| Tab | What you can change |
+|-----|---------------------|
+| **Text** | Every headline, line, card and disclosure, grouped by scene (*View* jumps the preview there). Character counters. **Style** per text: size, weight, colour, highlight colour, alignment, letter spacing, line height, X/Y position, shadow. Copy auto-fits its line. `_word_` = aqua highlight, `*word*` = gold. Reward list: order, title, rarity, artwork, includes-BOGO. |
+| **Assets** | Logos, case layers, reward card art, colours. **Upload from iPhone** (Photos/Files; PNG, JPG, WebP, SVG or GIF up to 25 MB) or pick from the shared library. **Brand presets** save the logo and colours for reuse. |
+| **Scenes** | Thumbnail per scene, duration slider, speed presets, enable/disable, per-scene sound, move up/down, duplicate, delete duplicates, reset. Later scenes and their sounds re-time automatically. |
+| **Motion** | Low / Medium (designed) / High presets, and per-slider control: motion blur, spring snappiness, bounce, case opening speed, shadows, glow, background movement, text entrance speed, floating movement (each ad shows the ones it uses). |
+| **Audio** | Master / music / effects volume, music on/off, mute all. Per track: volume, mute, timing offset, **replace with your own MP3/WAV/M4A/AAC**. Per-scene mute. |
+| **Project** | Rename, duplicate, reset to original, delete (not originals), **versions** (save/restore), project presets, **export/import** a `.zythex.json` file that includes your uploads (use it to move a project to another device). |
+| **Export** | **EXPORT VIDEO**: 720p / 1080p, 30 / 60 fps, Standard / High / Maximum, MP4 (H.264 + AAC). **Promotion & terms** (status, BOGO claim, official rules, eligibility, entry method, prize disclosure, restrictions). Promotion checks. Previous exports. |
+
+**Undo / redo** sits in the top bar (⌘Z / ⇧⌘Z on desktop). Everything **autosaves**.
+
+### Storage
+
+Projects, versions, presets and uploads are stored in the browser's **IndexedDB**, with uploads kept as real
+files (Blobs), not temporary object URLs. The app asks the browser for persistent storage. Data stays on the
+device and browser that made it. To move a project, use **Project → Export project file** and **Import project
+file** (AirDrop, Files or iCloud Drive work). There is no shared cloud database (see *What still needs setup*).
+
+### Exporting video (server-side rendering on GitHub Actions)
+
+EXPORT VIDEO renders on **your GitHub Actions**, with the same `Studio` composition the preview uses. Nothing
+renders on the phone. The flow:
+
+1. The studio uploads the project (and any uploaded files it uses) to the `render-jobs` branch.
+2. It starts the `render-job.yml` workflow.
+3. It polls until the render finishes and downloads the MP4. On iPhone, tap **Save / share** → *Save Video*.
+
+Bitrates: Standard 8, High 16, Maximum 28 Mbps at 1080p60 (lower for 720p or 30 fps). Audio is AAC 320 kbps,
+peak-limited to −1 dBFS. Export is disabled while a promotion check reports a blocking error.
+
+**One-time setup** (needs to be done by you):
+
+1. Merge this branch into `main`. GitHub can only start a workflow that exists on the default branch.
+2. GitHub → Settings → Developer settings → **Fine-grained tokens** → *Generate new token*:
+   * Repository access: **Only select repositories → hadz2/zythex-motion**.
+   * Permissions: **Contents: Read and write** and **Actions: Read and write**. Nothing else.
+3. In the studio: **Export → Setup**, paste the token, then tap **Save & test**.
+
+The token is stored only in that browser's IndexedDB. It is never in the code, the build or the repository.
+Anyone with the token can push to the repository, so keep it on your own devices and revoke it if a device is lost.
+
+> ⚠️ **This repository is public.** Render jobs, including the copy and any images or audio you upload for an
+> export, are committed to the `render-jobs` branch, along with the rendered MP4s, so anyone can see them.
+> Make the repository **private** (Settings → General → Danger zone) before you export unreleased promotions.
+> The studio shows this warning while the repository is public.
+
+### Protecting the dashboard (Vercel)
+
+`middleware.ts` puts HTTP Basic Auth in front of the whole site: editor, renders and assets.
+In Vercel → Project → Settings → **Environment Variables**, set:
+
+* `DASHBOARD_PASSWORD` (required; until it is set, the deployment answers *503 locked*, so it is never accidentally public)
+* `DASHBOARD_USER` (optional; default `zythex`)
+
+Then redeploy. Rendering needs no server endpoint: it is triggered with your own GitHub token, so there is no
+unrestricted render URL to protect.
+
+---
+
+## Deploying to Vercel
 
 1. vercel.com → **Add New… → Project** → import this repository.
-2. Vercel reads `vercel.json`: framework Vite, `npm ci`, `npm run build`, output `dist/`. You don't need to change anything.
-3. Deploy. The dashboard is a static site. MP4s in `public/renders/` are served for download.
+2. `vercel.json` already sets framework Vite, `npm ci`, `npm run build` and output `dist/`.
+3. Add `DASHBOARD_PASSWORD` (above), then deploy.
+
+## Rendering the default ads from GitHub (no editor)
+
+GitHub → **Actions** → **Render videos** → **Run workflow**. Optional: paste a props JSON (the `props` object of
+an exported project file) for each ad. The run's artifact **zythex-motion-renders** contains the three MP4s.
 
 ---
 
-## Preview dashboard ("ZYTHEX MOTION")
+## The Launch Case: how it is built
 
-Mobile-first and sized to fit an iPhone screen with all controls visible:
+Seven scenes: hook → gold BOGO reveal → anticipation → case opening → nine reward cards → top reward → brand outro.
 
-* Ad selector: **01 — The Vault**, **02 — Checkout**
-* Play/pause (or tap the video), restart, frame-by-frame stepping (← / → keys on desktop, Shift = 10 frames)
-* Scrubbable timeline with time and frame read-out
-* Mute/unmute, playback speed (0.25×–2×), fullscreen (on iPhone, immersive full-window mode instead)
-* **Safe zones** overlay: shows the TikTok/Reels UI areas. It is outside the composition and never rendered.
-* **Download MP4** when a render is deployed in `public/renders/`
-* **Edit drawer** with live updates: headlines, percentages, prices, card text, banners, disclosures, brand
-  colours, logo upload, audio levels. Edits are saved in the browser (localStorage).
+* **Real assets only.** The official logo SVGs, case photos, reward cards, pouch and vials come from
+  zythexlabs.com (`public/brand/`). Nothing was redrawn or regenerated.
+* **Case opening.** `scripts/make-case-layers.py` splits the official open-case photo into separate layers: body,
+  lid interior, lid outer face and both latches. The latch areas are filled in so the latches can move.
+  `CaseModel.tsx` then animates the lid as a 3D hinged panel. Each face is mapped onto its projected quad with a
+  homography (CSS `matrix3d`), and lid and body move independently: latches flip and click, the lid swings with
+  momentum and settles, light spills out, and the cards rise from the tray. The image is never stretched or rotated flat.
+* **Reward 9.** `public/brand/rewards/09-bogo-credit-800.webp` is an edited **copy** of the official $800 card
+  with BOGO added (`scripts/make-card-09.py`). The original `09-credit-800.webp` is unchanged.
+* **Checks.** `src/config/promotions.ts` validates the reward list. An ad that claims *every case includes BOGO*
+  while any reward lacks BOGO is a blocking error, and exports are disabled. It also warns when a reward differs
+  from the live-site snapshot (`LIVE_SITE_SNAPSHOT` in `src/config/rewards.ts`), when the official rules, prize
+  disclosure or terms are empty, and while the promotion is in draft.
+* **Sound.** Eleven independent tracks: music, whooshes, bass hits, riser, latch unlock, lid opening, card swishes,
+  shimmer, reward reveal, word pops and logo sting. All are synthesised by `scripts/generate-sounds.mjs`
+  (original, no samples). The default mix peaks at −2.2 dBFS (−17 LUFS).
 
-All dashboard controls sit outside the `<Player>`, so they can never appear in exported videos.
+## Missing or incomplete assets
+
+These items couldn't be found as source files. Upload replacements in **Assets** if you have them.
+
+* **The case exists only as product photos** (open and closed). There is no 3D model or layered design file.
+  The lid's outer face is rectified from the closed-case photo, so its perspective is approximate.
+  Upload a straight-on lid photo or artwork as *Case lid outer face* for a sharper result.
+* **Reward cards** exist only as flat webp images on the website, not as design files. Reward 9 (BOGO + $800) is
+  an edited copy, so check it against your design system before publishing.
+* **01 The Vault / 02 Checkout product art** still use the existing vector placeholders (pouch silhouette and
+  checkout product thumbnails). They are unchanged, as instructed. The real pouch and vial photos are in
+  `public/brand/` if you want them used.
+* **Official promotional terms, rules, eligibility, entry method and prize disclosure**: not provided.
+  Fill them in under Export → Promotion & terms.
+
+## What still needs setup
+
+| Item | Status |
+|------|--------|
+| Exports | Needs the workflow merged to `main` and a fine-grained token (above). The render script was tested locally; the phone → GitHub → MP4 round trip has not been run yet. |
+| Dashboard password | Needs `DASHBOARD_PASSWORD` on Vercel. |
+| Private repository | Recommended before exporting unreleased promotions. |
+| Cross-device sync | Not included. This needs a hosted database or storage with authentication (for example Supabase or Vercel Blob plus auth). Until then, use project files to move projects between devices. |
 
 ---
 
@@ -83,87 +182,47 @@ All dashboard controls sit outside the `<Player>`, so they can never appear in e
 
 ```
 src/
-  index.ts / Root.tsx          Remotion entry + composition registration
-  compositions/
-    registry.ts                ← single list of ads used by BOTH renderer and dashboard
-    TheVault.tsx  Checkout.tsx
-  config/                      ← centralised, editable settings
-    brand.ts                   colours, fonts, logo
-    video.ts                   1080×1920 @ 60fps, safe zones
-    audio.ts                   sound library + default mix
-    vault.ts                   Ad 01 copy, card list, scene timing, carousel physics
-    checkout.ts                Ad 02 copy, products (integer cents), scene timing
-  animations/
-    easings.ts                 custom cubic-bezier curves
-    motion.ts                  progress/tween/spring/stagger helpers
-    carousel.ts                deterministic inertia model + tick timing
-    vaultChoreography.ts       shared beat sheets (visuals AND audio read these)
-    checkoutChoreography.ts
-  components/                  reusable motion components (see below)
-  audio/                       frame-accurate sound maps per ad
-  preview/                     dashboard (App, EditorDrawer, styles)
-  utils/                       pricing (cents), fonts, colour, text fitting, rich text
-public/
-  fonts/   (downloaded, git-ignored)   logos/   images/   sounds/   renders/
-scripts/
-  generate-sounds.mjs  fetch-fonts.mjs  render-stills.mjs  verify-pricing.ts  inspect-carousel.ts
+  Root.tsx                     composition registration (TheVault, Checkout, LaunchCase, Studio)
+  compositions/                the three ads (+ registry.ts)
+    LaunchCase/                scenes, case model + geometry, config
+  engine/
+    templates.ts               editing schema for every ad (fields, scenes, tracks, motion keys)
+    document.ts                project document + time-remapped timeline
+    Studio.tsx                 one composition that renders any project (preview AND export)
+    tuning.tsx quality.tsx textStyle.tsx
+  editor/                      Motion Studio (library, stage, panels, IndexedDB, GitHub export)
+  config/                      brand, video, audio, rewards, promotions, per-ad copy
+  animations/ components/ audio/ utils/
+middleware.ts                  Vercel Basic Auth
+scripts/render-job.ts          server-side render of a studio project (used by render-job.yml)
+tests/studio.e2e.cjs           iPhone-viewport browser test of the studio
 ```
 
-### Motion design engine (`src/components`)
+The original ads are unchanged in timing, motion and sound. The engine refactor was checked to render them
+pixel-identically, and the Studio composition renders the untouched originals pixel-identically too.
+The one intentional visual change: the official Zythex Labs wordmark replaces the placeholder mark in 01 and 02.
 
-`KineticTypography` (+ `MaskedLine`), `MotionBlurTransition` (+ velocity-driven `MotionBlur`), `SpringEntrance`,
-`PromotionalCarousel`, `PromotionalCard`, `CenterIndicator`, `RadialBurst` (+ `LightRing`), `AnimatedCounter`,
-`PriceTransition`, `CheckoutPanel`, `SavingsBadge`, `LogoReveal`, `CameraZoom`, `InformationBanner`, `AudioManager`,
-plus `GradientText`, `Logo`, `PouchSilhouette`, `ShoppingBagIcon`, `Checkmark`.
+### Pricing (02 Checkout)
 
-All animation is computed from `useCurrentFrame()` with `interpolate()`, `spring()` and custom bezier curves.
-There are no CSS transitions or timers in the compositions, so every frame renders the same in the Player and in the MP4.
+Prices are integer cents. Discount = `floor((subtotal × pct + 50) / 100)` (half-up, integer-only).
+Copy can use `{pct} {subtotal} {savings} {total}` tokens, so the copy always matches the numbers. `npm test` checks this.
 
-### How the carousel physics works
+### Carousel physics (01 The Vault)
 
 `animations/carousel.ts` builds the strip's position from four phases joined without velocity jumps:
-anticipation wind-back → ease-in launch (`A·pᵐ`) → inertial coast-down (`D·(1−(1−p)ⁿ)`) → zero-velocity damped
-settle from an 8 px overshoot. `A` and `D` are solved from the configured distance, so the featured card lands
-exactly on the indicator whatever the tuning. Motion blur is proportional to the live velocity.
-Tick sounds come from the same function: each tick plays on the frame where a card gap crosses the indicator.
+anticipation → ease-in launch → inertial coast-down → damped settle. The featured card always lands exactly on
+the indicator. Tick sounds play on the exact frames where a card crosses the indicator.
 
-### Pricing
+## Sound design, fonts and licences
 
-Prices are integer cents. Discount = `floor((subtotal × pct + 50) / 100)` (half-up, integer-only):
-$39.95 + $59.95 = **$99.90** − 25 % (**$24.98**) = **$74.92**. Copy can use `{pct} {subtotal} {savings} {total}`
-tokens, so the copy always matches the numbers. Run `npm test` to check this.
-
----
-
-## Editing content / creating variations
-
-* **Copy & prices:** `src/config/vault.ts`, `src/config/checkout.ts` (or use the dashboard drawer).
-  `*word*` highlights in gold, `_word_` in aqua.
-* **Timing:** each config has a `*_TIMING` block in seconds→frames; choreography files offset from those.
-* **New variation:** add an entry to `src/compositions/registry.ts` with different `defaultProps`
-  (for example `{...DEFAULT_CHECKOUT, discountPercent: 15}`). It shows up in Studio, in the renderer and in the dashboard.
-* **Logo:** put the file in `public/logos/` and set `logoSrc` in `config/brand.ts`, or upload it in the dashboard.
-* **Product imagery:** `PouchSilhouette` and `ProductThumb` are vector placeholders. Swap in renders from `public/images/`.
-
-## Sound design
-
-Every sound is synthesised by `scripts/generate-sounds.mjs` (oscillators, filtered noise and envelopes, with a
-seeded random generator, so the output is byte-identical every run). No samples, no third-party audio, no licensing issues.
-The sounds include ratchet ticks (3 variations + lock), whooshes, a bass impact with harmonics so it is audible on
-phone speakers, pops, a two-note confirmation chime, a card-select sound, a riser, the branded outro sting, and two
-120 BPM background rhythm beds (one beat = 30 frames, aligned to the scene timing).
-Levels are balanced for phones: effects sit on top and the background bed sits under them. Adjust the levels in `config/audio.ts` or in the dashboard.
-If you change scene timing a lot, update the section times in `bedVault()` / `bedCheckout()` and run `npm run sounds`.
-
-## Fonts & licences
-
-* **Switzer** (Indian Type Foundry, ITF Free Font License): free for commercial use, but the licence forbids
-  redistributing the font files through repositories. `scripts/fetch-fonts.mjs` downloads them from Fontshare at
-  install time, and `public/fonts/*.woff2` is git-ignored. If the download fails, the fallback is Inter or the system sans-serif.
+* Every sound is synthesised by `scripts/generate-sounds.mjs` (seeded and byte-identical every run).
+  There are no samples, third-party audio or licensing issues. Replacement audio you upload is your responsibility to license.
+* **Switzer** (ITF Free Font License) is downloaded at install and is not committed.
+  **Plus Jakarta Sans** (SIL OFL) is committed in `public/fonts/`.
 * **Remotion** is free for individuals and companies of up to 3 people. Larger companies need a
   [company licence](https://remotion.dev/license).
 
 ## Safe zones
 
-Key content stays inside x 72–930, y 220–1500 (the shared TikTok/Reels-safe area, set in `config/video.ts`).
-Turn on the **Safe zones** overlay in the dashboard to check.
+Key content stays inside x 72–930, y 220–1500 (the TikTok/Reels-safe area in `config/video.ts`). Turn on the
+safe-zone overlay in the preview to check.

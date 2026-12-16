@@ -1,5 +1,5 @@
 import React, { useMemo } from 'react';
-import { AbsoluteFill, Freeze, useCurrentFrame, useVideoConfig, type CalculateMetadataFunction } from 'remotion';
+import { AbsoluteFill, Sequence, useCurrentFrame, useVideoConfig, type CalculateMetadataFunction } from 'remotion';
 import { AudioManager, type SoundEvent } from '../components/AudioManager';
 import type { AudioMix, TrackSetting } from '../config/audio';
 import { setAssetMap } from '../utils/assets';
@@ -68,9 +68,11 @@ export const Studio: React.FC<StudioProps> = (sp) => {
     <QualityCtx.Provider value={sp.quality ?? 'full'}>
       <TuningProvider tuning={sp.tuning}>
         <TextStyleProvider styles={sp.textStyles}>
-          <Freeze frame={src}>
+          {/* Time remap: a Sequence offset so the template sees `src` as its current frame.
+              (<Freeze> clamps to this composition's length, which can be shorter than the source.) */}
+          <Sequence from={frame - src} layout="none" name="Template">
             <Comp {...sp.props} __externalAudio />
-          </Freeze>
+          </Sequence>
           <AudioManager events={events} mix={mix} />
         </TextStyleProvider>
       </TuningProvider>

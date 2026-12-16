@@ -42,7 +42,8 @@ export type Field = {
   maxLength?: number;
 };
 
-export type SceneDef = { id: string; name: string; start: number; end: number };
+/** `view`: where in the scene (0–1) the editor jumps to show its copy (default 0.5). */
+export type SceneDef = { id: string; name: string; start: number; end: number; view?: number };
 export type TrackDef = { id: string; label: string };
 
 export type AdTemplate = {
@@ -127,7 +128,7 @@ export const TEMPLATES: AdTemplate[] = [
       { id: 'carousel', name: 'Carousel', start: 45, end: 312 },
       { id: 'reveal', name: 'Reveal', start: 312, end: 372 },
       { id: 'panel', name: 'Offer panel', start: 372, end: 570 },
-      { id: 'outro', name: 'Outro', start: 570, end: 660 },
+      { id: 'outro', name: 'Outro', start: 570, end: 660, view: 0.75 },
     ],
     fields: [
       { path: 'kicker', label: 'Kicker above the carousel', type: 'text', scene: 'carousel', styleKey: 'kicker', maxLength: 30 },
