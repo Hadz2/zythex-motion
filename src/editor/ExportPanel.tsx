@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import type { AdDocument } from '../engine/document';
+import { defaultPropsFor, type AdDocument } from '../engine/document';
 import { setPath, type AdTemplate } from '../engine/templates';
 import { FieldControl, type Ctx } from './fields';
 import type { AssetLib } from './useAssets';
@@ -97,7 +97,7 @@ export const ExportPanel: React.FC<{ doc: AdDocument; tpl: AdTemplate; update: (
 
   const nAssets = referencedAssets(doc).length;
   const promoFields = tpl.fields.filter((f) => f.path.startsWith('promotion.') || f.path === 'claimsBogoGuaranteed');
-  const promoCtx: Ctx = { value: doc.props, defaults: tpl.defaultProps, set: (path, v, key) => update((d) => ({ ...d, props: setPath(d.props, path, v) }), key ?? path), lib };
+  const promoCtx: Ctx = { value: doc.props, defaults: defaultPropsFor(doc), set: (path, v, key) => update((d) => ({ ...d, props: setPath(d.props, path, v) }), key ?? path), lib };
   return (
     <div>
       <Section title="Export settings">

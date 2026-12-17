@@ -8,6 +8,7 @@ This is a standalone project. It does not touch the Zythex Labs website or its l
 | # | Composition | Length | Frames @ 60 fps |
 |---|-------------|--------|-----------------|
 | 01 | `TheVault`: promotional card carousel → featured offer | 11.00 s | 660 |
+| 01B | `TheVaultLaunch`: The Vault with the Launch Case offers (variation, same design) | 11.00 s | 660 |
 | 02 | `Checkout`: new-customer offer → animated checkout → brand outro | 10.00 s | 600 |
 | 03 | `LaunchCase`: "The Launch Case" case opening → nine rewards → top reward | 15.00 s | 900 |
 
@@ -33,7 +34,7 @@ npm run render       # renders the three default MP4s to public/renders/
 
 | Script | What it does |
 |--------|--------------|
-| `npm run render:vault` / `render:checkout` / `render:launch` | Render one advertisement |
+| `npm run render:vault` / `render:vault-launch` / `render:checkout` / `render:launch` | Render one advertisement |
 | `npm run build` | Typecheck + production build of Motion Studio |
 | `npm test` | Pricing assertions + carousel physics report |
 | `npm run test:e2e` | Browser test of the studio at iPhone size (run `npm run build && npm run preview` first) |
@@ -151,6 +152,16 @@ Seven scenes: hook → gold BOGO reveal → anticipation → case opening → ni
 * **Sound.** Eleven independent tracks: music, whooshes, bass hits, riser, latch unlock, lid opening, card swishes,
   shimmer, reward reveal, word pops and logo sting. All are synthesised by `scripts/generate-sounds.mjs`
   (original, no samples). The default mix peaks at −2.2 dBFS (−17 LUFS).
+
+## 01B: The Vault · Launch Offers
+
+A copy-only variation of The Vault (`src/config/vaultLaunch.ts`, registered in `src/engine/variations.ts`). The
+design, motion, timing and sound are identical. The cards show the Launch Case rewards, coloured by rarity
+(Common silver, Uncommon emerald, Rare blue, Epic purple, Legendary gold). The carousel lands on **BOGO, included
+in every case**, not on the top reward, so the ad never suggests the viewer has won it. The top reward
+(BOGO + $800 store credit) is mentioned only as *not guaranteed*. Like 03, it claims every case includes BOGO,
+so keep it in draft until the live site matches. It appears in the studio as its own protected original:
+**Reset** restores this copy, not The Vault's.
 
 ## Missing or incomplete assets
 

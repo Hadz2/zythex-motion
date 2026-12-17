@@ -56,6 +56,8 @@ jobs:
           if [ -n "$LAUNCH" ]; then printf '%s' "$LAUNCH" > out/launch.json; else echo '{}' > out/launch.json; fi
       - name: Render 01 — The Vault
         run: npx remotion render src/index.ts TheVault public/renders/zythex-the-vault.mp4 --props=out/vault.json
+      - name: Render 01B — The Vault · Launch Offers
+        run: npx remotion render src/index.ts TheVaultLaunch public/renders/zythex-the-vault-launch-offers.mp4
       - name: Render 02 — Checkout
         run: npx remotion render src/index.ts Checkout public/renders/zythex-checkout.mp4 --props=out/checkout.json
       - name: Render 03 — The Launch Case

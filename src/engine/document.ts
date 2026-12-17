@@ -3,6 +3,7 @@ import type { TrackSetting } from '../config/audio';
 import type { Tuning } from './tuning';
 import type { TextStyles } from './textStyle';
 import { templateById, type AdTemplate, type SceneDef } from './templates';
+import { variationById } from './variations';
 
 /** One entry of a project's scene list. Durations are in frames @ 60 fps. */
 export type SceneEntry = { uid: string; sceneId: string; duration: number; enabled: boolean; muted: boolean };
@@ -14,6 +15,8 @@ export type AdDocument = {
   templateId: AdId;
   /** Original templates cannot be deleted (only duplicated / reset). */
   protected: boolean;
+  /** Preset variation this project starts from (its copy is what "Reset" restores). */
+  variant?: string;
   createdAt: number;
   updatedAt: number;
   props: Record<string, unknown>;
@@ -38,7 +41,7 @@ export function newDocument(templateId: AdId, opts: Partial<AdDocument> = {}): A
     protected: opts.protected ?? false,
     createdAt: now,
     updatedAt: now,
-    props: structuredClone(t.defaultProps),
+    props: structuredClone(variationById(opts.variant)?.props ?? t.defaultProps),
     scenes: defaultScenes(t),
     tuning: {},
     textStyles: {},
@@ -46,6 +49,9 @@ export function newDocument(templateId: AdId, opts: Partial<AdDocument> = {}): A
     ...opts,
   };
 }
+
+/** The props a project resets to: its variation's copy, else the template defaults. */
+export const defaultPropsFor = (d: Pick<AdDocument, 'templateId' | 'variant'>) => variationById(d.variant)?.props ?? templateById(d.templateId).defaultProps;
 
 export type Segment = { entry: SceneEntry; scene: SceneDef; outStart: number; len: number };
 

@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Thumbnail } from '@remotion/player';
 import { TEMPLATES, templateById } from '../engine/templates';
+import { VARIATIONS, variationById } from '../engine/variations';
 import { buildTimeline, newDocument, uid, type AdDocument } from '../engine/document';
 import { Studio, studioDuration, studioPropsFor } from '../engine/Studio';
 import type { PreviewQuality } from '../engine/quality';
@@ -32,12 +33,18 @@ function useBrandPresets(): BrandPresets {
   };
 }
 
-/** Make sure the three protected original projects exist. */
+/** Protected originals in library order: each template followed by its preset variations. */
+const ORIGINALS = TEMPLATES.flatMap((t) => [
+  { id: ORIGINAL(t.id), templateId: t.id, name: t.title, variant: undefined as string | undefined },
+  ...VARIATIONS.filter((v) => v.templateId === t.id).map((v) => ({ id: `original-${v.id}`, templateId: t.id, name: v.title, variant: v.id })),
+]);
+
+/** Make sure the protected original projects exist. */
 async function loadDocs(): Promise<AdDocument[]> {
   const docs = await idb.all<AdDocument>('docs');
-  for (const t of TEMPLATES) {
-    if (!docs.some((d) => d.id === ORIGINAL(t.id))) {
-      const d = newDocument(t.id, { id: ORIGINAL(t.id), name: t.title, protected: true });
+  for (const o of ORIGINALS) {
+    if (!docs.some((d) => d.id === o.id)) {
+      const d = newDocument(o.templateId, { id: o.id, name: o.name, protected: true, variant: o.variant });
       await idb.put('docs', d);
       docs.push(d);
     }
@@ -134,7 +141,7 @@ export const App: React.FC = () => {
 
 // ───────────────────────────────────────────── LIBRARY
 const Library: React.FC<{ docs: AdDocument[]; lib: AssetLib; onOpen: (id: string) => void; onDuplicate: (d: AdDocument) => void }> = ({ docs, lib, onOpen, onDuplicate }) => {
-  const originals = TEMPLATES.map((t) => docs.find((d) => d.id === ORIGINAL(t.id))!).filter(Boolean);
+  const originals = ORIGINALS.map((o) => docs.find((d) => d.id === o.id)!).filter(Boolean);
   const mine = docs.filter((d) => !d.protected).sort((a, b) => b.updatedAt - a.updatedAt);
   return (
     <div className="ed-app">
@@ -167,6 +174,7 @@ const Library: React.FC<{ docs: AdDocument[]; lib: AssetLib; onOpen: (id: string
 
 const ProjectCard: React.FC<{ doc: AdDocument; lib: AssetLib; onOpen: () => void; onDuplicate: () => void }> = ({ doc, lib, onOpen, onDuplicate }) => {
   const t = templateById(doc.templateId);
+  const v = variationById(doc.variant);
   const sp = useMemo(() => studioPropsFor(doc, { assets: lib.urls, quality: 'balanced' }), [doc, lib.urls]);
   const dur = studioDuration(sp);
   const poster = { TheVault: 0.72, Checkout: 0.5, LaunchCase: 0.74 }[doc.templateId] ?? 0.5;
@@ -177,7 +185,7 @@ const ProjectCard: React.FC<{ doc: AdDocument; lib: AssetLib; onOpen: () => void
       </button>
       <div className="ed-card-meta">
         <small>
-          {t.number} · {t.title} {doc.protected && <span className="ed-badge"><Icon name="lock" size={11} /> Original</span>}
+          {v?.number ?? t.number} · {v?.title ?? t.title} {doc.protected && <span className="ed-badge"><Icon name="lock" size={11} /> Original</span>}
         </small>
         <strong>{doc.name}</strong>
         <small className="ed-muted">{(dur / 60).toFixed(1)}s · edited {new Date(doc.updatedAt).toLocaleDateString()}</small>
@@ -185,7 +193,7 @@ const ProjectCard: React.FC<{ doc: AdDocument; lib: AssetLib; onOpen: () => void
           <button className="ed-btn primary" onClick={onOpen}>Edit</button>
           <button className="ed-btn" onClick={onDuplicate}>Duplicate</button>
           {doc.protected && (
-            <a className="ed-btn" href={`/${t.renderFile}`} download title="The original advertisement as designed. Edited versions are exported from Edit → Export.">
+            <a className="ed-btn" href={`/${v?.renderFile ?? t.renderFile}`} download title="The original advertisement as designed. Edited versions are exported from Edit → Export.">
               <Icon name="download" size={16} /> MP4
             </a>
           )}

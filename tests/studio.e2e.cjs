@@ -42,8 +42,9 @@ const step = async (name, fn) => {
   await p.goto(URL);
 
   await step('library lists the three protected originals', async () => {
-    for (const id of ['TheVault', 'Checkout', 'LaunchCase']) await p.waitForSelector(`[data-testid="card-original-${id}"]`);
-    assert.equal(await p.locator('.ed-badge').count(), 3);
+    for (const id of ['TheVault', 'TheVaultLaunch', 'Checkout', 'LaunchCase']) await p.waitForSelector(`[data-testid="card-original-${id}"]`);
+    assert.equal(await p.locator('.ed-badge').count(), 4);
+    await p.waitForSelector('[data-testid="card-original-TheVaultLaunch"]');
   });
 
   await step('open The Launch Case and play the preview', async () => {
@@ -244,12 +245,15 @@ const step = async (name, fn) => {
   await step('export video is disabled without a token, and a bad token is reported', async () => {
     await tab('Export');
     assert.equal(await p.locator('button:has-text("EXPORT VIDEO")').isDisabled(), true);
+    // Answer GitHub calls locally (a real 401 shape), so the check does not depend on the network.
+    await p.route('https://api.github.com/**', (r) => r.fulfill({ status: 401, contentType: 'application/json', body: JSON.stringify({ message: 'Bad credentials' }) }));
     await p.fill('input[type=password]', 'github_pat_invalid');
     await p.click('text="Save & test"');
-    await p.waitForSelector('.ed-notice.error', { timeout: 15000 });
+    await p.waitForSelector('.ed-notice.error:has-text("Bad credentials")', { timeout: 15000 });
+    await p.unroute('https://api.github.com/**');
   });
 
-  for (const id of ['TheVault', 'Checkout', 'LaunchCase']) {
+  for (const id of ['TheVault', 'TheVaultLaunch', 'Checkout', 'LaunchCase']) {
     await step(`${id}: text edits update the preview in every scene with copy`, async () => {
       await p.click('[aria-label="Back to projects"]');
       await p.click(`[data-testid="card-original-${id}"] .ed-btn.primary`);

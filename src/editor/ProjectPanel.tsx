@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import type { AdDocument } from '../engine/document';
-import { defaultScenes, uid } from '../engine/document';
+import { defaultPropsFor, defaultScenes, uid } from '../engine/document';
 import type { AdTemplate } from '../engine/templates';
 import { idb, type Preset, type StoredAsset, type Version } from './storage';
 import { referencedAssets } from './github';
@@ -81,7 +81,7 @@ export const ProjectPanel: React.FC<{
         <small className="ed-muted">Template: {tpl.number} — {tpl.title}{doc.protected ? ' · original (protected from deletion)' : ''} · autosaved on this device</small>
         <span className="ed-actions wrap">
           <Btn onClick={() => onDuplicate(doc)}>Duplicate</Btn>
-          <ConfirmBtn tone="ghost" onConfirm={() => update((d) => ({ ...d, props: structuredClone(tpl.defaultProps), scenes: defaultScenes(tpl), tuning: {}, textStyles: {}, audio: { tracks: {}, musicEnabled: true } }), 'reset')}>Reset to original</ConfirmBtn>
+          <ConfirmBtn tone="ghost" onConfirm={() => update((d) => ({ ...d, props: structuredClone(defaultPropsFor(d)), scenes: defaultScenes(tpl), tuning: {}, textStyles: {}, audio: { tracks: {}, musicEnabled: true } }), 'reset')}>Reset to original</ConfirmBtn>
           {!doc.protected && <ConfirmBtn onConfirm={onDelete} confirmLabel="Tap again to delete">Delete project</ConfirmBtn>}
         </span>
       </Section>

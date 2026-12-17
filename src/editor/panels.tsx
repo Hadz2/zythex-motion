@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Thumbnail } from '@remotion/player';
 import type { AdDocument, SceneEntry } from '../engine/document';
-import { buildTimeline, defaultScenes, uid } from '../engine/document';
+import { buildTimeline, defaultPropsFor, defaultScenes, uid } from '../engine/document';
 import { getPath, setPath, type AdTemplate } from '../engine/templates';
 import { DEFAULT_TUNING, TUNING_DEFS, type TuningKey } from '../engine/tuning';
 import type { TextStyle } from '../engine/textStyle';
@@ -28,7 +28,7 @@ const sceneStart = (doc: AdDocument, tpl: AdTemplate, sceneId: string) => buildT
 // ───────────────────────────────────────────── TEXT
 export const TextEditor: React.FC<PanelProps> = ({ doc, tpl, update, lib, seek }) => {
   const [style, setStyle] = useState<string | null>(null);
-  const ctx: Ctx = { value: doc.props, defaults: tpl.defaultProps, set: setProp(update), lib };
+  const ctx: Ctx = { value: doc.props, defaults: defaultPropsFor(doc), set: setProp(update), lib };
   const textFields = tpl.fields.filter((f) => f.type !== 'image' && f.type !== 'color' && !f.path.startsWith('promotion.') && f.path !== 'claimsBogoGuaranteed');
   const styleLabel = style ? tpl.textStyles.find((t) => t.key === style)?.label ?? style : '';
   return (
@@ -60,7 +60,7 @@ export const TextEditor: React.FC<PanelProps> = ({ doc, tpl, update, lib, seek }
 
 // ───────────────────────────────────────────── ASSETS
 export const AssetManager: React.FC<PanelProps & { presets: { list: { id: string; name: string; data: unknown }[]; save: (name: string, data: unknown) => void; remove: (id: string) => void } }> = ({ doc, tpl, update, lib, presets }) => {
-  const ctx: Ctx = { value: doc.props, defaults: tpl.defaultProps, set: setProp(update), lib };
+  const ctx: Ctx = { value: doc.props, defaults: defaultPropsFor(doc), set: setProp(update), lib };
   const imageFields = tpl.fields.filter((f) => f.type === 'image');
   const colorFields = tpl.fields.filter((f) => f.type === 'color');
   const rewardList = tpl.fields.find((f) => f.type === 'list' && f.item?.some((i) => i.type === 'image'));
