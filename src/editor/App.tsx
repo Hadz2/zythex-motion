@@ -145,7 +145,7 @@ const Library: React.FC<{ docs: AdDocument[]; lib: AssetLib; onOpen: (id: string
         </div>
       </header>
       <h2 className="ed-h">Advertisements</h2>
-      <p className="ed-muted small">Originals are protected: edits to them can always be reset, and they cannot be deleted. Duplicate one to make a variation.</p>
+      <p className="ed-muted small">Originals are protected: edits to them can always be reset, and they cannot be deleted. Duplicate one to make a variation. <b>MP4</b> downloads the original as designed; export edited versions from Edit → Export.</p>
       <div className="ed-cards">
         {originals.map((d) => (
           <ProjectCard key={d.id} doc={d} lib={lib} onOpen={() => onOpen(d.id)} onDuplicate={() => onDuplicate(d)} />
@@ -184,6 +184,11 @@ const ProjectCard: React.FC<{ doc: AdDocument; lib: AssetLib; onOpen: () => void
         <span className="ed-actions">
           <button className="ed-btn primary" onClick={onOpen}>Edit</button>
           <button className="ed-btn" onClick={onDuplicate}>Duplicate</button>
+          {doc.protected && (
+            <a className="ed-btn" href={`/${t.renderFile}`} download title="The original advertisement as designed. Edited versions are exported from Edit → Export.">
+              <Icon name="download" size={16} /> MP4
+            </a>
+          )}
         </span>
       </div>
     </article>
