@@ -1,7 +1,7 @@
 import type React from 'react';
 import { ADS, type AdId } from '../compositions/registry';
 import type { SoundEvent } from '../components/AudioManager';
-import type { SoundId } from '../config/audio';
+import { SOUND_TRACK } from '../config/audio';
 import type { TuningKey } from './tuning';
 import { vaultSoundEvents } from '../audio/vaultAudio';
 import { checkoutSoundEvents } from '../audio/checkoutAudio';
@@ -66,15 +66,6 @@ export type AdTemplate = {
   renderFile: string;
 };
 
-/** Track ids for ads whose events predate track tagging (keeps their code untouched). */
-const SOUND_TRACK: Partial<Record<SoundId, string>> = {
-  bedVault: 'music', bedCheckout: 'music', bedLaunch: 'music',
-  tickA: 'ticks', tickB: 'ticks', tickC: 'ticks', tickLock: 'ticks',
-  whoosh: 'whoosh', whooshShort: 'whoosh', whooshDeep: 'whoosh',
-  impact: 'impact', deepImpact: 'impact',
-  pop: 'ui', popHigh: 'ui', select: 'ui',
-  chime: 'chime', riser: 'riser', riserLong: 'riser', outro: 'outro',
-};
 export const trackOf = (e: SoundEvent) => e.track ?? SOUND_TRACK[e.sound] ?? 'sfx';
 const tag = (ev: SoundEvent[]) => ev.map((e) => ({ ...e, track: trackOf(e) }));
 

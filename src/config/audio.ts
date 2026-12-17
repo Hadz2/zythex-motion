@@ -64,3 +64,13 @@ export type AudioMix = {
 
 /** Balanced for phone speakers: effects on top, rhythm bed underneath. */
 export const DEFAULT_MIX: AudioMix = { master: 0.9, music: 0.55, sfx: 0.9, muted: false };
+
+/** Track ids for ads whose events predate track tagging (keeps their code untouched). */
+export const SOUND_TRACK: Partial<Record<SoundId, string>> = {
+  bedVault: 'music', bedCheckout: 'music', bedLaunch: 'music',
+  tickA: 'ticks', tickB: 'ticks', tickC: 'ticks', tickLock: 'ticks',
+  whoosh: 'whoosh', whooshShort: 'whoosh', whooshDeep: 'whoosh',
+  impact: 'impact', deepImpact: 'impact',
+  pop: 'ui', popHigh: 'ui', select: 'ui',
+  chime: 'chime', riser: 'riser', riserLong: 'riser', outro: 'outro',
+};

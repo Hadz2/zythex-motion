@@ -9,6 +9,7 @@ This is a standalone project. It does not touch the Zythex Labs website or its l
 |---|-------------|--------|-----------------|
 | 01 | `TheVault`: promotional card carousel → featured offer | 11.00 s | 660 |
 | 01B | `TheVaultLaunch`: The Vault with the Launch Case offers (variation, same design) | 11.00 s | 660 |
+| 01C | `TheVaultResearch`: The Vault with neutral research-store copy (variation, same design) | 11.00 s | 660 |
 | 02 | `Checkout`: new-customer offer → animated checkout → brand outro | 10.00 s | 600 |
 | 03 | `LaunchCase`: "The Launch Case" case opening → nine rewards → top reward | 15.00 s | 900 |
 
@@ -34,7 +35,7 @@ npm run render       # renders the three default MP4s to public/renders/
 
 | Script | What it does |
 |--------|--------------|
-| `npm run render:vault` / `render:vault-launch` / `render:checkout` / `render:launch` | Render one advertisement |
+| `npm run render:vault` / `render:vault-launch` / `render:vault-research` / `render:checkout` / `render:launch` | Render one advertisement |
 | `npm run build` | Typecheck + production build of Motion Studio |
 | `npm test` | Pricing assertions + carousel physics report |
 | `npm run test:e2e` | Browser test of the studio at iPhone size (run `npm run build && npm run preview` first) |
@@ -162,6 +163,14 @@ in every case**, not on the top reward, so the ad never suggests the viewer has 
 (BOGO + $800 store credit) is mentioned only as *not guaranteed*. Like 03, it claims every case includes BOGO,
 so keep it in draft until the live site matches. It appears in the studio as its own protected original:
 **Reset** restores this copy, not The Vault's.
+
+## 01C: The Vault · Research
+
+A copy-only variation (`src/config/vaultResearch.ts`). It has no rarity tiers, chance mechanics, compound names
+or water. The cards read BOGO, Lab reports, RUO only and In vitro research. The panel reads *BOGO on your order*
+over *For in-vitro laboratory research only.*, and the banners and outro point to the lab reports at
+zythexlabs.com (the site's `#certificates` section). The bass hit and pops are muted with the per-track mix, and
+the ticks are softer. **Confirm before publishing** that "BOGO on your order" is a live store-wide offer.
 
 ## Missing or incomplete assets
 

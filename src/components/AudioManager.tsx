@@ -1,7 +1,7 @@
 import React from 'react';
 import { Audio, Sequence, useVideoConfig } from 'remotion';
 import { resolveAsset } from '../utils/assets';
-import { SOUNDS, SOUND_SECONDS, type AudioMix, type SoundId } from '../config/audio';
+import { SOUNDS, SOUND_SECONDS, SOUND_TRACK, type AudioMix, type SoundId } from '../config/audio';
 
 export type SoundEvent = {
   /** Frame the sound starts on. */
@@ -29,7 +29,8 @@ export const AudioManager: React.FC<{ events: SoundEvent[]; mix: AudioMix }> = (
   return (
     <>
       {events.map((e, i) => {
-        const tr = e.track ? mix.tracks?.[e.track] : undefined;
+        const id = e.track ?? SOUND_TRACK[e.sound];
+        const tr = id ? mix.tracks?.[id] : undefined;
         if (tr?.muted) return null;
         const at = tr?.offsetMs ? Math.round(e.frame + (tr.offsetMs / 1000) * fps) : e.frame;
         if (at < 0) return null;

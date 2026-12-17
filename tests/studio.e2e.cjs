@@ -42,8 +42,8 @@ const step = async (name, fn) => {
   await p.goto(URL);
 
   await step('library lists the three protected originals', async () => {
-    for (const id of ['TheVault', 'TheVaultLaunch', 'Checkout', 'LaunchCase']) await p.waitForSelector(`[data-testid="card-original-${id}"]`);
-    assert.equal(await p.locator('.ed-badge').count(), 4);
+    for (const id of ['TheVault', 'TheVaultLaunch', 'TheVaultResearch', 'Checkout', 'LaunchCase']) await p.waitForSelector(`[data-testid="card-original-${id}"]`);
+    assert.equal(await p.locator('.ed-badge').count(), 5);
     await p.waitForSelector('[data-testid="card-original-TheVaultLaunch"]');
   });
 
@@ -253,7 +253,7 @@ const step = async (name, fn) => {
     await p.unroute('https://api.github.com/**');
   });
 
-  for (const id of ['TheVault', 'TheVaultLaunch', 'Checkout', 'LaunchCase']) {
+  for (const id of ['TheVault', 'TheVaultLaunch', 'TheVaultResearch', 'Checkout', 'LaunchCase']) {
     await step(`${id}: text edits update the preview in every scene with copy`, async () => {
       await p.click('[aria-label="Back to projects"]');
       await p.click(`[data-testid="card-original-${id}"] .ed-btn.primary`);
