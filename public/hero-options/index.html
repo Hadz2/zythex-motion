@@ -101,6 +101,13 @@ h1 em{font-style:normal;color:var(--teal)}
 .giant span{display:block}
 .duo{position:relative;z-index:1;display:flex;align-items:flex-end;justify-content:center;gap:2%;width:min(92%,520px)}
 .hv{position:relative}
+/* phones: smaller vials and the widest word that fits, so ZYTHEX reads around them like on desktop */
+@media (max-width:899px){
+  .duo{width:62%;gap:6%}
+  .giant{font-size:24vw;letter-spacing:-.05em}
+  .big{height:330px}
+  .s1{top:0}.s2{bottom:0}
+}
 .hv.a{width:44%;z-index:2}.hv.b{width:38%;margin-bottom:-2%}
 .hv img{width:100%;filter:drop-shadow(0 30px 26px rgba(11,42,44,.3))}
 .sway{position:relative;animation:sway 7s ease-in-out infinite}
