@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zythex hero: 3 options</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--deep:#0A3D3E;--ink:#0B2A2C;--teal:#0E7F7A;--aqua:#8FD9CF;--mist:#EEF6F5;--muted:rgba(11,42,44,.64);--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:"Plus Jakarta Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:#F3F9F8;padding-bottom:96px;overflow-x:hidden}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+
+/* chrome, same as the site */
+.promo{background:var(--deep);color:#fff;font-size:13px;padding:10px 16px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.promo b{font-weight:700}
+.nav{margin:12px 12px 0;display:flex;align-items:center;justify-content:space-between;background:#fff;border-radius:999px;padding:8px 8px 8px 22px;box-shadow:0 10px 30px -20px rgba(11,42,44,.35)}
+.logo{font-weight:800;letter-spacing:-.05em;font-size:22px}.logo small{font-size:9px;letter-spacing:.2em;font-weight:700;margin-left:4px}
+.navlinks{display:none;gap:4px;background:var(--mist);border-radius:999px;padding:4px}
+.navlinks a{font-size:14px;font-weight:500;padding:8px 16px;border-radius:999px;color:var(--ink);text-decoration:none}
+.cart{display:flex;align-items:center;gap:8px;background:linear-gradient(165deg,#15847C,#0C5653 42%,#083B3C);color:#fff;border-radius:999px;padding:8px 8px 8px 16px;font-weight:600;font-size:14px}
+.cart span{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--aqua);color:var(--ink);font-size:12px}
+
+/* hero card */
+.hero{position:relative;margin:14px 12px 0;border-radius:28px;overflow:hidden;isolation:isolate}
+.grid{position:relative;z-index:2;display:grid;gap:8px;padding:22px 20px 30px}
+.copy{order:2}
+.visual{order:1;position:relative}
+.pill{display:inline-flex;align-items:center;gap:8px;background:#fff;border-radius:999px;padding:5px 14px 5px 5px;font-size:12.5px;font-weight:600;box-shadow:0 4px 12px -8px rgba(11,42,44,.3)}
+.pill i{font-style:normal;background:var(--teal);color:#fff;border-radius:999px;padding:2px 9px;font-size:11px;font-weight:700}
+h1{font-size:clamp(38px,10.5vw,68px);line-height:.98;letter-spacing:-.055em;font-weight:800;margin-top:14px}
+h1 em{font-style:normal;color:var(--teal)}
+.lede{margin-top:14px;font-size:15.5px;line-height:1.55;color:var(--muted);max-width:430px}
+.ctas{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+.zb{display:inline-flex;align-items:center;gap:12px;height:54px;padding:0 8px 0 24px;border-radius:999px;color:#fff;font-weight:700;font-size:15px;text-decoration:none;background:linear-gradient(165deg,#15847C 0%,#0C5653 42%,#083B3C 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 12px 24px -14px rgba(6,52,53,.75)}
+.zb span{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--aqua);color:var(--ink)}
+.zb2{display:inline-flex;align-items:center;height:54px;padding:0 22px;border-radius:999px;font-weight:700;font-size:15px;color:var(--ink);text-decoration:none;background:rgba(255,255,255,.62);border:1px solid rgba(14,127,122,.3);backdrop-filter:blur(12px)}
+
+/* moving teal background (the real site uses the WebGL wave; this is a light stand-in) */
+.bg{position:absolute;inset:0;z-index:0;background:linear-gradient(160deg,#F7FBFB 0%,#E4F3F1 55%,#D3ECE8 100%);overflow:hidden}
+.bg b{position:absolute;border-radius:50%;filter:blur(60px);opacity:.75;animation:drift 22s ease-in-out infinite alternate}
+.bg b:nth-child(1){width:70%;height:60%;left:-15%;top:-10%;background:#BFE7E0}
+.bg b:nth-child(2){width:60%;height:55%;right:-20%;top:20%;background:#9ED9CF;animation-duration:26s;animation-delay:-8s}
+.bg b:nth-child(3){width:65%;height:50%;left:20%;bottom:-20%;background:#F7FBFB;animation-duration:19s;animation-delay:-4s}
+@keyframes drift{to{transform:translate(12%,8%) scale(1.15)}}
+
+/* vial basics */
+.vial{position:relative}
+.vial img{width:100%;height:auto;filter:drop-shadow(0 26px 22px rgba(11,42,44,.25))}
+.float{animation:float var(--d,6.5s) ease-in-out infinite;animation-delay:var(--dl,0s)}
+@keyframes float{50%{transform:translateY(calc(var(--a,7px) * -1))}}
+
+/* ---------- OPTION 1: lab scene ---------- */
+.o1 .bg{background:linear-gradient(180deg,#F7FBFB 0%,#E6F4F1 48%,#CFEAE5 100%)}
+.o1 .beam{position:absolute;z-index:1;left:50%;top:-10%;width:120%;height:90%;transform:translateX(-50%);background:radial-gradient(50% 60% at 50% 0%,rgba(255,255,255,.95),rgba(255,255,255,0) 70%);pointer-events:none}
+.stage{position:relative;height:300px;max-width:420px;margin:0 auto}
+.shelf{position:absolute;left:-6%;right:-6%;bottom:22px;height:96px;border-radius:18px;transform:perspective(500px) rotateX(58deg);transform-origin:50% 100%;
+  background:linear-gradient(180deg,rgba(255,255,255,.75),rgba(214,238,234,.45));box-shadow:inset 0 2px 0 rgba(255,255,255,1),inset 0 -1px 0 rgba(14,127,122,.25),0 30px 40px -20px rgba(11,42,44,.35);backdrop-filter:blur(8px);overflow:hidden}
+.shelf::after{content:"";position:absolute;top:0;bottom:0;width:30%;left:-40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.8),transparent);animation:sheen 7s ease-in-out infinite}
+@keyframes sheen{60%,100%{left:120%}}
+.edge{position:absolute;left:-6%;right:-6%;bottom:12px;height:12px;border-radius:0 0 10px 10px;background:linear-gradient(180deg,rgba(190,228,222,.9),rgba(143,217,207,.6));box-shadow:0 14px 24px -12px rgba(11,42,44,.4)}
+.row{position:absolute;left:0;right:0;bottom:56px;display:flex;justify-content:center;align-items:flex-end;gap:2%}
+.o1 .vial img{filter:drop-shadow(0 10px 8px rgba(11,42,44,.22))}
+.refl{position:absolute;left:0;right:0;top:100%;transform:scaleY(-1);opacity:.3;-webkit-mask-image:linear-gradient(to top,#000 0%,transparent 17%);mask-image:linear-gradient(to top,#000 0%,transparent 17%);filter:blur(.6px)}
+.refl img{filter:none}
+.contact{position:absolute;left:12%;right:12%;bottom:-4px;height:10px;border-radius:50%;background:radial-gradient(closest-side,rgba(11,42,44,.35),transparent)}
+
+/* ---------- OPTION 2: proof up front ---------- */
+.o2 .stage{height:360px}
+.o2 .row{bottom:58px}
+.tag{position:absolute;z-index:3;background:rgba(255,255,255,.86);backdrop-filter:blur(12px);border-radius:16px;padding:9px 12px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.9),0 16px 30px -18px rgba(11,42,44,.5);font-size:11px;line-height:1.25;color:var(--muted);white-space:nowrap;opacity:0;transform:translateY(10px) scale(.96);transition:opacity .6s var(--ease),transform .8s var(--ease)}
+.show .tag{opacity:1;transform:none}
+.tag strong{display:block;font-size:20px;font-weight:800;letter-spacing:-.04em;color:var(--ink);font-variant-numeric:tabular-nums}
+.tag .k{display:flex;align-items:center;gap:6px;font-weight:700;color:var(--teal);font-size:10px;letter-spacing:.1em;text-transform:uppercase}
+.tag .dot{width:7px;height:7px;border-radius:50%;background:#18B37E;box-shadow:0 0 0 3px rgba(24,179,126,.18)}
+.tag .m{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10px}
+.t1{left:0;top:18px;transition-delay:.5s}
+.t2{right:0;top:58px;transition-delay:.75s}
+.t3{left:50%;bottom:0;transform:translate(-50%,10px);transition-delay:1s;display:flex;align-items:center;gap:8px;border-radius:999px;padding:8px 14px 8px 8px;font-weight:600;color:var(--ink);font-size:12px}
+.show .t3{transform:translate(-50%,0)}
+.t3 .seal{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:linear-gradient(165deg,#15847C,#0B5553);color:#fff}
+.line{position:absolute;z-index:2;height:1px;background:linear-gradient(90deg,rgba(14,127,122,.5),rgba(14,127,122,0));transform-origin:left;transform:scaleX(0);transition:transform .7s var(--ease)}
+.show .line{transform:scaleX(1)}
+.l1{left:28%;top:62px;width:16%;transform-origin:left;transition-delay:.6s}
+.l2{right:24%;top:100px;width:14%;transform-origin:right;background:linear-gradient(270deg,rgba(14,127,122,.5),rgba(14,127,122,0));transition-delay:.85s}
+.o2 .shelf,.o2 .edge{opacity:.9}
+
+/* ---------- OPTION 3: one hero vial ---------- */
+.o3 .bg{background:radial-gradient(70% 55% at 50% 42%,#FFFFFF 0%,#E8F5F2 45%,#CDE9E4 100%)}
+.o3 .grid{text-align:center;justify-items:center}
+.o3 .copy{order:2}
+.o3 .lede{margin-left:auto;margin-right:auto}
+.o3 .ctas{justify-content:center}
+.big{position:relative;height:400px;width:100%;display:grid;place-items:center}
+.giant{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font-weight:800;letter-spacing:-.07em;line-height:.82;font-size:clamp(110px,34vw,300px);color:rgba(14,127,122,.07);-webkit-text-stroke:1.5px rgba(14,127,122,.3);user-select:none}
+.giant span{display:block}
+.hv{position:relative;z-index:1;width:min(46%,240px);perspective:900px}
+.turn{animation:turn 9s ease-in-out infinite;transform-style:preserve-3d}
+@keyframes turn{0%,100%{transform:rotateY(-14deg) translateY(0)}50%{transform:rotateY(14deg) translateY(-10px)}}
+.hv .glint{position:absolute;inset:4% 12%;border-radius:14px;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.55) 45%,transparent 60%);background-size:250% 100%;mix-blend-mode:soft-light;animation:glint 9s ease-in-out infinite;pointer-events:none}
+@keyframes glint{0%,100%{background-position:100% 0}50%{background-position:0 0}}
+.hv .sh{position:absolute;left:18%;right:18%;bottom:-18px;height:22px;border-radius:50%;background:radial-gradient(closest-side,rgba(11,42,44,.32),transparent);animation:shad 9s ease-in-out infinite}
+@keyframes shad{50%{transform:scale(.85);opacity:.7}}
+.spec{position:absolute;z-index:2;font-size:11px;font-weight:600;color:var(--muted);text-align:left;line-height:1.3}
+.spec b{display:block;color:var(--ink);font-size:14px;font-weight:800}
+.s1{left:2%;top:4%}.s2{right:2%;bottom:4%;text-align:right}
+.o3 h1{font-size:clamp(30px,8vw,52px)}
+
+/* option switcher */
+.tabs{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:50;display:flex;gap:4px;padding:5px;border-radius:999px;background:rgba(11,42,44,.92);backdrop-filter:blur(10px);box-shadow:0 18px 40px -16px rgba(11,42,44,.7);width:max-content;max-width:calc(100% - 20px)}
+.tabs button{color:rgba(255,255,255,.75);font-weight:700;font-size:13px;padding:0 14px;height:44px;border-radius:999px;white-space:nowrap}
+.tabs button[aria-pressed=true]{background:#fff;color:var(--ink)}
+.tabs button small{opacity:.6;font-weight:700;margin-right:6px}
+.note{margin:16px 16px 0;font-size:13px;line-height:1.5;color:var(--muted)}
+.note b{color:var(--ink)}
+.opt{display:none}.opt.on{display:block}
+
+@media (min-width:900px){
+  .navlinks{display:flex}
+  .nav{margin:16px 16px 0}
+  .hero{margin:16px 16px 0;border-radius:36px;min-height:640px}
+  .grid{grid-template-columns:1fr 1.05fr;align-items:center;padding:56px 64px;min-height:640px;gap:40px}
+  .copy{order:1}.visual{order:2}
+  .stage{height:470px;max-width:540px}
+  .o2 .stage{height:500px}
+  .tag strong{font-size:26px}.tag{font-size:12px;padding:12px 16px}
+  .t1{left:-4%;top:40px}.t2{right:-4%;top:96px}
+  .l1{top:92px}.l2{top:140px}
+  .o3 .grid{grid-template-columns:1fr;padding-top:24px}
+  .big{height:540px}
+  .note{max-width:900px;margin:20px auto 0}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.tag,.line{opacity:1;transform:none}.t3{transform:translateX(-50%)}}
+</style>
+</head>
+<body>
+
+<div class="promo"><b>BOGO on every peptide</b> · ends Jan 18 · Free GHK-Cu on orders $200+</div>
+<div class="nav">
+  <div class="logo">Zythex<small>LABS</small></div>
+  <div class="navlinks"><a>Shop</a><a>Lab Results</a><a>Mix &amp; Match</a><a>Membership</a><a>FAQ</a></div>
+  <div class="cart">Cart <span>0</span></div>
+</div>
+
+<!-- OPTION 1 -->
+<section class="opt o1 on" id="o1" aria-label="Option 1: lab scene">
+  <div class="hero">
+    <div class="bg"><b></b><b></b><b></b></div>
+    <div class="beam"></div>
+    <div class="grid">
+      <div class="copy">
+        <span class="pill"><i>Sale</i>Buy one, get one free on every peptide</span>
+        <h1>Research peptides,<br>made for the<br><em>modern lab.</em></h1>
+        <p class="lede">Lyophilised research compounds with a published lab report for every lot. Same-day dispatch before 2 PM CT.</p>
+        <div class="ctas"><a class="zb">Shop compounds <span>→</span></a><a class="zb2">Lab results</a></div>
+      </div>
+      <div class="visual">
+        <div class="stage">
+          <div class="shelf"></div><div class="edge"></div>
+          <div class="row">
+            <div class="vial" style="width:27%"><img src="img/zl-r3-10mg.webp" alt="ZL-R3 10 mg vial"><div class="refl"><img src="img/zl-r3-10mg.webp" alt=""></div><div class="contact"></div></div>
+            <div class="vial" style="width:34%"><img src="img/bpc-157-10mg.webp" alt="BPC-157 10 mg vial"><div class="refl"><img src="img/bpc-157-10mg.webp" alt=""></div><div class="contact"></div></div>
+            <div class="vial" style="width:27%"><img src="img/ghk-cu-50mg.webp" alt="GHK-Cu 50 mg vial"><div class="refl"><img src="img/ghk-cu-50mg.webp" alt=""></div><div class="contact"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="note"><b>1 · Lab scene.</b> The vials stand on a frosted glass shelf, with soft light from above and real reflections. A slow shine passes across the glass. Looks like a product photo.</p>
+</section>
+
+<!-- OPTION 2 -->
+<section class="opt o2" id="o2" aria-label="Option 2: proof up front">
+  <div class="hero">
+    <div class="bg"><b></b><b></b><b></b></div>
+    <div class="grid">
+      <div class="copy">
+        <span class="pill"><i>Sale</i>Buy one, get one free on every peptide</span>
+        <h1>Research peptides,<br>made for the<br><em>modern lab.</em></h1>
+        <p class="lede">Lyophilised research compounds with a published lab report for every lot. Same-day dispatch before 2 PM CT.</p>
+        <div class="ctas"><a class="zb">Shop compounds <span>→</span></a><a class="zb2">Lab results</a></div>
+      </div>
+      <div class="visual">
+        <div class="stage" id="proof">
+          <div class="shelf"></div><div class="edge"></div>
+          <div class="row">
+            <div class="vial float" style="width:27%;--a:6px;--d:6.6s;--dl:-2s"><img src="img/zl-r3-10mg.webp" alt="ZL-R3 10 mg vial"></div>
+            <div class="vial float" style="width:34%;--a:8px;--d:6.5s"><img src="img/bpc-157-10mg.webp" alt="BPC-157 10 mg vial"></div>
+            <div class="vial float" style="width:27%;--a:6px;--d:6.8s;--dl:-4s"><img src="img/ghk-cu-50mg.webp" alt="GHK-Cu 50 mg vial"></div>
+          </div>
+          <div class="line l1"></div><div class="line l2"></div>
+          <div class="tag t1"><span class="k"><span class="dot"></span>ZL-R3</span><strong data-to="99.86">0.00%</strong>purity · RP-HPLC<br><span class="m">Lot R30011</span></div>
+          <div class="tag t2"><span class="k"><span class="dot"></span>BPC-157</span><strong data-to="99.56">0.00%</strong>purity · RP-HPLC<br><span class="m">Lot BPC0005</span></div>
+          <div class="tag t3"><span class="seal">✓</span>Every lot tested by Axiom Analytics</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="note"><b>2 · Proof up front (my pick).</b> Glass tags show the real purity from your published reports, counting up when the page opens, plus who tested them. The numbers are real (BPC-157 lot BPC0005, ZL-R3 lot R30011). GHK-Cu has no purity number published yet, so it gets no tag.</p>
+</section>
+
+<!-- OPTION 3 -->
+<section class="opt o3" id="o3" aria-label="Option 3: one hero vial">
+  <div class="hero">
+    <div class="bg"></div>
+    <div class="grid">
+      <div class="visual">
+        <div class="big">
+          <div class="giant" aria-hidden="true"><span>PURE</span></div>
+          <div class="spec s1"><b>99.56%</b>purity, lot BPC0005</div>
+          <div class="spec s2"><b>10 mg</b>BPC-157 · $35</div>
+          <div class="hv"><div class="turn"><img src="img/bpc-157-10mg.webp" alt="BPC-157 10 mg vial" style="filter:drop-shadow(0 30px 26px rgba(11,42,44,.3))"><div class="glint"></div></div><div class="sh"></div></div>
+        </div>
+      </div>
+      <div class="copy">
+        <h1>Research peptides, made for the <em>modern lab.</em></h1>
+        <p class="lede">A published lab report for every lot. Same-day dispatch before 2 PM CT.</p>
+        <div class="ctas"><a class="zb">Shop compounds <span>→</span></a><a class="zb2">Lab results</a></div>
+      </div>
+    </div>
+  </div>
+  <p class="note"><b>3 · One hero vial.</b> One big vial, slowly turning, with a light glint across the glass. Big outlined words behind it. Bold and simple, Apple-style.</p>
+</section>
+
+<nav class="tabs" aria-label="Hero options">
+  <button aria-pressed="true" data-o="o1"><small>1</small>Lab scene</button>
+  <button aria-pressed="false" data-o="o2"><small>2</small>Proof</button>
+  <button aria-pressed="false" data-o="o3"><small>3</small>One vial</button>
+</nav>
+
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function countUp(root){
+  root.querySelectorAll('[data-to]').forEach((el,i)=>{
+    const to = parseFloat(el.dataset.to);
+    if (reduce){ el.textContent = to.toFixed(2)+'%'; return; }
+    const t0 = performance.now() + 700 + i*250, dur = 1200;
+    el.textContent = '0.00%';
+    const tick = t => { const k = Math.min(1, Math.max(0,(t-t0)/dur)); el.textContent = (to*(1-Math.pow(1-k,3))).toFixed(2)+'%'; if (k<1) requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+  });
+}
+function show(id){
+  document.querySelectorAll('.opt').forEach(s=>s.classList.toggle('on', s.id===id));
+  document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.o===id));
+  const p = document.getElementById('proof');
+  p.classList.remove('show');
+  if (id==='o2'){ requestAnimationFrame(()=>requestAnimationFrame(()=>{ p.classList.add('show'); countUp(p); })); }
+  scrollTo({top:0, behavior: reduce ? 'auto' : 'smooth'});
+}
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.o)));
+</script>
+</body>
+</html>
