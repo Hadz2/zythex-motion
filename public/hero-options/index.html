@@ -98,7 +98,8 @@ h1 em{font-style:normal;color:var(--teal)}
 .o3 .ctas{justify-content:center}
 .big{position:relative;height:360px;width:100%;display:grid;place-items:center}
 .giant{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font-weight:800;letter-spacing:-.07em;line-height:.82;font-size:clamp(110px,34vw,300px);color:rgba(14,127,122,.07);-webkit-text-stroke:1.5px rgba(14,127,122,.3);user-select:none}
-.giant span{display:block}
+.giant svg{display:block;width:min(96vw,1000px);height:auto}
+@media (max-width:899px){.giant svg{width:94vw}}
 .duo{position:relative;z-index:1;display:flex;align-items:flex-end;justify-content:center;gap:2%;width:min(92%,520px)}
 .hv{position:relative}
 .hv.a{width:44%;z-index:2}.hv.b{width:38%;margin-bottom:-2%}
@@ -218,7 +219,17 @@ h1 em{font-style:normal;color:var(--teal)}
     <div class="grid">
       <div class="visual">
         <div class="big">
-          <div class="giant" aria-hidden="true"><span>PURE</span></div>
+          <div class="giant" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2160 510" preserveAspectRatio="xMidYMid meet"><g fill="#0E7F7A" fill-opacity=".08" stroke="#0E7F7A" stroke-opacity=".32" stroke-width="1.5" vector-effect="non-scaling-stroke" stroke-linejoin="round" fill-rule="evenodd" transform="translate(0 -116)">
+<path vector-effect="non-scaling-stroke" d="M40 156H287V219L137 428H288V501H30V438L180 229H40Z"/>
+<path vector-effect="non-scaling-stroke" d="M279 253H364L415 391L466 253H548L433 528Q408 588 344 588Q318 588 297 584V513Q351 524 366 493L370 484Z"/>
+<path vector-effect="non-scaling-stroke" d="M559 178H638V253H692V321H638V399Q638 438 692 429V499Q669 506 643 506Q559 506 559 424V321H533L559 259Z"/>
+<path vector-effect="non-scaling-stroke" d="M711 156H790V275Q820 247 866 247C921 247 958 287 958 347V501H876V366Q876 322 836 322Q791 322 791 372V501H711Z"/>
+<path vector-effect="non-scaling-stroke" d="M1234 402H1049C1060 450 1134 456 1158 413L1229 435C1207 481 1162 508 1102 508C1021 508 966 453 966 378C966 302 1023 247 1101 247C1188 247 1244 308 1234 402ZM1049 348H1154C1143 299 1062 299 1049 348Z"/>
+<path vector-effect="non-scaling-stroke" d="M1211 253H1310L1359 317L1409 253H1506L1412 374L1512 501H1409L1357 433L1305 501H1204L1303 375Z"/>
+<path vector-effect="non-scaling-stroke" d="M1567 330H1597V426H1656V453H1567ZM1694 453L1747 330H1776L1829 453H1796L1786 427H1735L1725 453ZM1745 402H1776L1761 364Z"/>
+<path vector-effect="non-scaling-stroke" d="M1870 330H1930C1977 330 1980 374 1957 388C1990 401 1986 453 1933 453H1870ZM1900 355V379H1927C1947 379 1947 355 1927 355ZM1900 403V428H1932C1954 428 1954 403 1932 403Z"/>
+<path vector-effect="non-scaling-stroke" d="M2115 344L2099 366C2084 354 2054 350 2054 363C2054 381 2119 371 2119 414C2119 462 2052 467 2018 437L2036 415C2053 431 2088 434 2088 419C2088 399 2023 412 2023 367C2023 326 2079 315 2115 344Z"/></g></svg>
+</div>
           <div class="spec s1"><b>99.56%</b>BPC-157 purity, lot BPC0005</div>
           <div class="spec s2"><b>2 for 1</b>on every peptide</div>
           <div class="duo">
