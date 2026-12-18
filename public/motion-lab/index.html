@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Zythex Labs · Motion lab</title>
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="lab.css">
+</head>
+<body>
+
+<div class="bg" id="bg" aria-hidden="true"><i class="wash w1"></i><i class="wash w2"></i><canvas id="grain"></canvas></div>
+
+<!-- 08 · Announcement bar -->
+<div class="announce" id="announce" data-v="a" role="region" aria-label="Store announcements">
+  <div class="an-track" id="anTrack" aria-live="polite"></div>
+  <div class="an-marquee" aria-hidden="true"><div class="an-row" id="anRow"></div></div>
+</div>
+
+<!-- 01 · Floating navigation -->
+<header class="nav" id="nav" data-v="a">
+  <div class="nav-pill">
+    <button class="nav-btn" id="menuBtn" aria-label="Menu" aria-expanded="false"><span class="burger"><i></i><i></i></span></button>
+    <a class="nav-logo" href="#top" aria-label="Zythex Labs home"><img src="img/zx-logo.png" alt="Zythex Labs" width="116" height="24"></a>
+    <button class="nav-btn cart-btn" id="cartBtn" aria-label="Open cart"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span class="badge mono" id="badge">3</span></button>
+  </div>
+  <nav class="nav-menu" id="navMenu" aria-label="Preview index" hidden></nav>
+</header>
+
+<main id="top">
+
+<section class="intro">
+  <p class="eyebrow mono">Motion lab · preview only</p>
+  <h1 class="reveal-text" data-split="words" data-autoplay>Every interaction, one at a time.</h1>
+  <p class="lede">Try each animation, switch between versions, and mark the ones you want to keep. Nothing here touches zythexlabs.com.</p>
+  <div class="chips" id="chips"></div>
+</section>
+
+<!-- 01 -->
+<section class="spec" id="s-nav" data-key="nav" data-title="Floating navigation">
+  <div class="spec-h">
+    <span class="num mono">01</span>
+    <h2>Floating navigation</h2>
+    <p>The header at the top of this page. Scroll down and back up to feel it.</p>
+  </div>
+  <div class="seg" data-target="nav">
+    <button data-v="a">Hide &amp; return</button><button data-v="b">Compact</button><button data-v="c">Stay, frost on scroll</button>
+  </div>
+  <div class="stage stage-note">
+    <p><b>Hide &amp; return:</b> slides away as you read, comes back the moment you scroll up.</p>
+    <p><b>Compact:</b> never hides, tightens into a smaller pill.</p>
+    <p><b>Stay:</b> clear at the top, frosted glass once content passes under it.</p>
+  </div>
+</section>
+
+<!-- 02 -->
+<section class="spec" id="s-btn" data-key="btn" data-title="Magnetic buttons">
+  <div class="spec-h">
+    <span class="num mono">02</span>
+    <h2>Magnetic buttons</h2>
+    <p>Buttons lean toward your cursor. On a phone they press in instead.</p>
+  </div>
+  <div class="seg" data-target="btn">
+    <button data-v="a">Fill rise</button><button data-v="b">Arrow pass</button><button data-v="c">Bloom</button>
+  </div>
+  <div class="stage btn-stage" data-v="a">
+    <div class="btn-row">
+      <a href="#s-cards" class="mbtn primary"><span class="mfill" aria-hidden="true"></span><span class="mlabel">Shop all compounds</span><span class="marr" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4"/></svg><svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span></a>
+      <a href="#s-cert" class="mbtn secondary"><span class="mfill" aria-hidden="true"></span><span class="mlabel">View lab results</span><span class="marr" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4"/></svg><svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span></a>
+    </div>
+    <div class="btn-row dark">
+      <a href="#s-mix" class="mbtn primary"><span class="mfill" aria-hidden="true"></span><span class="mlabel">Build a set of three</span><span class="marr" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4"/></svg><svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span></a>
+      <a href="#s-faq" class="mbtn secondary on-dark"><span class="mfill" aria-hidden="true"></span><span class="mlabel">Questions</span><span class="marr" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4"/></svg><svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span></a>
+    </div>
+  </div>
+</section>
+
+<!-- 03 -->
+<section class="spec" id="s-text" data-key="text" data-title="Text reveals">
+  <div class="spec-h">
+    <span class="num mono">03</span>
+    <h2>Text reveals</h2>
+    <p>Headlines arrive word by word as they come into view.</p>
+  </div>
+  <div class="seg" data-target="text">
+    <button data-v="a">Word rise</button><button data-v="b">Line rise</button><button data-v="c">Soft fade</button>
+  </div>
+  <div class="stage text-stage">
+    <p class="eyebrow mono">Lot BPC0005 · released Oct 10, 2026</p>
+    <h3 class="reveal-text big" id="demoHead">Research compounds, tested by lot and published in full.</h3>
+    <p class="reveal-text sub" id="demoSub">Each certificate lists the tests run on that lot, so you can check before you order.</p>
+    <button class="replay" data-replay="text">Replay</button>
+  </div>
+</section>
+
+<!-- 04 -->
+<section class="spec" id="s-float" data-key="float" data-title="Floating vials">
+  <div class="spec-h">
+    <span class="num mono">04</span>
+    <h2>Floating vials</h2>
+    <p>A slow hover with a shadow that tightens as the vial rises.</p>
+  </div>
+  <div class="seg" data-target="float">
+    <button data-v="a">Calm</button><button data-v="b">Drift</button><button data-v="c">Follow pointer</button>
+  </div>
+  <div class="stage float-stage" data-v="a" id="floatStage">
+    <figure class="fv" style="--i:0"><div class="fv-in"><img src="img/ghk-cu-100mg-r1-cut.webp" alt="GHK-Cu 100 mg vial" width="180" height="400"></div><i class="fv-shadow"></i></figure>
+    <figure class="fv mid" style="--i:1"><div class="fv-in"><img src="img/bpc-157-10mg-r1-cut.webp" alt="BPC-157 10 mg vial" width="180" height="400"></div><i class="fv-shadow"></i></figure>
+    <figure class="fv" style="--i:2"><div class="fv-in"><img src="img/tb-500-10mg-r1-cut.webp" alt="TB-500 10 mg vial" width="180" height="400"></div><i class="fv-shadow"></i></figure>
+  </div>
+</section>
+
+<!-- 05 -->
+<section class="spec" id="s-para" data-key="para" data-title="Scroll-driven photography">
+  <div class="spec-h">
+    <span class="num mono">05</span>
+    <h2>Scroll-driven product photography</h2>
+    <p>Keep scrolling. The photo moves slower than the words around it.</p>
+  </div>
+  <div class="seg" data-target="para">
+    <button data-v="a">Gentle parallax</button><button data-v="b">Settle in</button><button data-v="c">Step through strengths</button>
+  </div>
+  <div class="para" id="para" data-v="a">
+    <div class="para-sticky">
+      <div class="para-frame">
+        <div class="para-img" id="paraImg">
+          <img src="img/glp3-rt-10mg-r1.webp" alt="ZL-R3 10 mg vial" class="on" data-s="10 mg" width="800" height="800">
+          <img src="img/glp3-rt-20mg-r1.webp" alt="ZL-R3 20 mg vial" data-s="20 mg" width="800" height="800" loading="lazy">
+          <img src="img/glp3-rt-30mg-r1.webp" alt="ZL-R3 30 mg vial" data-s="30 mg" width="800" height="800" loading="lazy">
+          <img src="img/glp3-rt-60mg-r1.webp" alt="ZL-R3 60 mg vial" data-s="60 mg" width="800" height="800" loading="lazy">
+        </div>
+        <div class="para-copy">
+          <p class="mono para-k">ZL-R3 · <span id="paraS">10 mg</span></p>
+          <p class="para-step" data-at="0.08"><span class="mono">Lot R30011</span>Released Oct 15, 2026</p>
+          <p class="para-step" data-at="0.36"><span class="mono">99.86%</span>Purity by RP-HPLC</p>
+          <p class="para-step" data-at="0.64"><span class="mono">8 of 8</span>Tests passed on this lot</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 -->
+<section class="spec" id="s-cert" data-key="cert" data-title="Certificate slide-out">
+  <div class="spec-h">
+    <span class="num mono">06</span>
+    <h2>Certificate from behind the vial</h2>
+    <p>The lot report slides out when you tap, using BPC-157's real certificate.</p>
+  </div>
+  <div class="seg" data-target="cert">
+    <button data-v="a">Slide out</button><button data-v="b">Lift</button><button data-v="c">Slide + count</button>
+  </div>
+  <div class="stage cert-stage" data-v="a" id="certStage">
+    <div class="cert" id="cert" aria-hidden="true">
+      <div class="cert-h"><span class="mono">AX-2026-1560-J33D</span><span class="pass mono">Pass</span></div>
+      <p class="cert-name">BPC-157 <span>10 mg</span></p>
+      <div class="cert-purity"><span class="mono" id="purity" data-val="99.56">99.56</span><span class="mono">%</span><small>Purity</small></div>
+      <ul class="cert-tests">
+        <li><span>Identity</span><b class="mono">1419.653 Da</b></li>
+        <li><span>Purity (RP-HPLC)</span><b class="mono">99.56%</b></li>
+        <li><span>Net peptide content</span><b class="mono">10.29 mg</b></li>
+        <li><span>Sterility (PCR)</span><b class="mono">Not detected</b></li>
+      </ul>
+      <p class="cert-f mono">Lot BPC0005 · Oct 10, 2026 · 4 of 4</p>
+    </div>
+    <div class="cert-vial"><img src="img/bpc-157-10mg-r1-cut.webp" alt="BPC-157 10 mg vial" width="180" height="400"><i class="fv-shadow"></i></div>
+    <button class="mbtn secondary cert-toggle" id="certBtn" aria-pressed="false"><span class="mfill" aria-hidden="true"></span><span class="mlabel">Show certificate</span></button>
+  </div>
+</section>
+
+<!-- 07 -->
+<section class="spec" id="s-cards" data-key="cards" data-title="Product cards">
+  <div class="spec-h">
+    <span class="num mono">07</span>
+    <h2>Product cards</h2>
+    <p>Cards tilt slightly under your cursor. Switch strengths to see the photo and price change.</p>
+  </div>
+  <div class="seg" data-target="cards">
+    <button data-v="a">Subtle tilt</button><button data-v="b">Lift only</button><button data-v="c">Tilt + depth</button>
+  </div>
+  <div class="cards" id="cards" data-v="a"></div>
+</section>
+
+<!-- 08 -->
+<section class="spec" id="s-announce" data-key="announce" data-title="Announcement bar">
+  <div class="spec-h">
+    <span class="num mono">08</span>
+    <h2>Announcement bar</h2>
+    <p>The strip at the very top. It pauses while you hover or touch it.</p>
+  </div>
+  <div class="seg" data-target="announce">
+    <button data-v="a">Roll up</button><button data-v="b">Crossfade</button><button data-v="c">Continuous scroll</button>
+  </div>
+  <div class="stage stage-note">
+    <button class="replay" id="toTop">Scroll to the top to watch it</button>
+  </div>
+</section>
+
+<!-- 09 -->
+<section class="spec" id="s-cart" data-key="cart" data-title="Cart drawer">
+  <div class="spec-h">
+    <span class="num mono">09</span>
+    <h2>Cart drawer</h2>
+    <p>Rolling numbers, a free-shipping bar, and gift tiers at $100 and $200.</p>
+  </div>
+  <div class="seg" data-target="cart">
+    <button data-v="c">Auto</button><button data-v="a">Side panel</button><button data-v="b">Bottom sheet</button>
+  </div>
+  <div class="stage stage-note">
+    <button class="mbtn primary" id="openCart"><span class="mfill" aria-hidden="true"></span><span class="mlabel">Open the cart</span></button>
+    <p class="small">Auto uses a side panel on desktop and a bottom sheet on phones. Preview math only: BOGO is left out here, and checkout is off.</p>
+  </div>
+</section>
+
+<!-- 10 -->
+<section class="spec" id="s-faq" data-key="faq" data-title="FAQ accordions">
+  <div class="spec-h">
+    <span class="num mono">10</span>
+    <h2>FAQ accordions</h2>
+    <p>Answers open smoothly instead of snapping.</p>
+  </div>
+  <div class="seg" data-target="faq">
+    <button data-v="a">Plus to minus</button><button data-v="b">Chevron + tint</button><button data-v="c">One at a time</button>
+  </div>
+  <div class="faq" id="faq" data-v="a"></div>
+</section>
+
+<!-- 11 -->
+<section class="spec" id="s-page" data-key="page" data-title="Page transitions">
+  <div class="spec-h">
+    <span class="num mono">11</span>
+    <h2>Page transitions</h2>
+    <p>Tap a vial to go to its page, then go back.</p>
+  </div>
+  <div class="seg" data-target="page">
+    <button data-v="c">Shared vial</button><button data-v="a">Fade &amp; rise</button><button data-v="b">Panel wipe</button>
+  </div>
+  <div class="phone" id="phone" data-v="c">
+    <div class="pg pg-shop on" id="pgShop">
+      <p class="pg-t">Shop</p>
+      <div class="pg-grid">
+        <button class="pg-card" data-p="0"><img src="img/semax-10mg-r1-cut.webp" alt="" width="180" height="400"><span>Semax</span><b class="mono">$25</b></button>
+        <button class="pg-card" data-p="1"><img src="img/mots-c-10mg-r1-cut.webp" alt="" width="180" height="400"><span>MOTS-C</span><b class="mono">$32</b></button>
+        <button class="pg-card" data-p="2"><img src="img/zythex-h2o-10ml-r1-cut.webp" alt="" width="180" height="400"><span>Zythex H2O</span><b class="mono">$12</b></button>
+      </div>
+    </div>
+    <div class="pg pg-prod" id="pgProd" aria-hidden="true">
+      <button class="pg-back" id="pgBack">← Shop</button>
+      <div class="pg-hero"><img id="pgImg" src="img/semax-10mg-r1-cut.webp" alt="" width="180" height="400"></div>
+      <p class="pg-name" id="pgName">Semax</p>
+      <p class="pg-meta mono" id="pgMeta">10 mg · $25</p>
+      <span class="pg-add">Add to cart</span>
+    </div>
+    <i class="pg-wipe" aria-hidden="true"></i>
+  </div>
+</section>
+
+<!-- 12 -->
+<section class="spec" id="s-reveal" data-key="reveal" data-title="Section reveals">
+  <div class="spec-h">
+    <span class="num mono">12</span>
+    <h2>Scroll-triggered section reveals</h2>
+    <p>Blocks settle in as they enter the screen, a beat apart.</p>
+  </div>
+  <div class="seg" data-target="reveal">
+    <button data-v="a">Rise</button><button data-v="b">Mask</button><button data-v="c">Settle</button>
+  </div>
+  <div class="tiles" id="tiles" data-v="a">
+    <div class="tile rv"><span class="mono">01</span><p>Lab results for every lot</p></div>
+    <div class="tile rv"><span class="mono">2 PM CT</span><p>Same-day dispatch cutoff, 7 days a week</p></div>
+    <div class="tile rv"><span class="mono">$120</span><p>Free shipping threshold</p></div>
+    <div class="tile rv"><span class="mono">RUO</span><p>For laboratory research use only</p></div>
+  </div>
+  <button class="replay" data-replay="reveal">Replay</button>
+</section>
+
+<!-- 13 -->
+<section class="spec" id="s-mix" data-key="mix" data-title="Mix &amp; Match">
+  <div class="spec-h">
+    <span class="num mono">13</span>
+    <h2>Mix &amp; Match</h2>
+    <p>Choose three different compounds and save 15%.</p>
+  </div>
+  <div class="seg" data-target="mix">
+    <button data-v="a">Fly in</button><button data-v="b">Drop in</button><button data-v="c">Snap</button>
+  </div>
+  <div class="mix" id="mix" data-v="a">
+    <div class="tray" id="tray">
+      <button class="slot" data-i="0" aria-label="Empty slot 1"></button>
+      <button class="slot" data-i="1" aria-label="Empty slot 2"></button>
+      <button class="slot" data-i="2" aria-label="Empty slot 3"></button>
+    </div>
+    <div class="mix-sum">
+      <p class="mix-msg" id="mixMsg">Choose 3 compounds to unlock 15% off.</p>
+      <p class="mix-price"><s class="mono" id="mixWas"></s> <b class="mono roll" id="mixTotal">$0</b></p>
+    </div>
+    <div class="mix-pick" id="mixPick"></div>
+  </div>
+</section>
+
+<!-- 14 -->
+<section class="spec" id="s-bg" data-key="bg" data-title="Background movement">
+  <div class="spec-h">
+    <span class="num mono">14</span>
+    <h2>Background movement</h2>
+    <p>Changes the background of this whole page. It should be easy to miss.</p>
+  </div>
+  <div class="seg" data-target="bg">
+    <button data-v="a">Mint drift</button><button data-v="b">Fine particles</button><button data-v="c">Scroll depth</button><button data-v="d">Off</button>
+  </div>
+</section>
+
+<section class="picks" id="picks">
+  <h2>Your picks</h2>
+  <p>Tap “Keep” on any interaction you like. Then copy this list and send it to me.</p>
+  <ol id="pickList"></ol>
+  <button class="mbtn primary" id="copyPicks"><span class="mfill" aria-hidden="true"></span><span class="mlabel">Copy my picks</span></button>
+  <p class="small" id="copied" aria-live="polite"></p>
+</section>
+
+<footer class="foot"><img src="img/zx-logo.png" alt="" width="116" height="24"><p>For laboratory research use only. Preview build, not the live store.</p></footer>
+</main>
+
+<!-- Cart drawer -->
+<div class="drawer" id="drawer" data-v="c" hidden>
+  <div class="dr-back" data-close></div>
+  <aside class="dr-panel" role="dialog" aria-modal="true" aria-labelledby="drTitle" tabindex="-1">
+    <i class="dr-grip" aria-hidden="true"></i>
+    <div class="dr-h"><h2 id="drTitle">Your cart <span class="mono" id="drCount">3</span></h2><button class="nav-btn" data-close aria-label="Close cart">✕</button></div>
+    <div class="ship">
+      <p id="shipMsg">Add $23 for free shipping</p>
+      <div class="bar"><i id="shipFill"></i>
+        <span class="tick" data-t="100" style="--x:.5"><b></b></span>
+        <span class="tick" data-t="120" style="--x:.6"><b></b></span>
+        <span class="tick" data-t="200" style="--x:1"><b></b></span>
+      </div>
+      <ul class="tiers"><li data-t="100"><b>$100</b>BAC Water</li><li data-t="120"><b>$120</b>Free shipping</li><li data-t="200"><b>$200</b>GHK-Cu 50 mg</li></ul>
+    </div>
+    <ul class="dr-items" id="drItems"></ul>
+    <div class="dr-f">
+      <p><span>Subtotal</span><b class="mono roll" id="drSub">$0</b></p>
+      <button class="mbtn primary wide" disabled><span class="mlabel">Checkout is off in this preview</span></button>
+    </div>
+  </aside>
+</div>
+
+<div class="dock" id="dock">
+  <button id="rmBtn" aria-pressed="false"><span class="dot"></span>Reduced motion</button>
+  <button id="idxBtn">Index</button>
+</div>
+
+<script src="lab.js"></script>
+</body>
+</html>
