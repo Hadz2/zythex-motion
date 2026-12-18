@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Zythex hero: 3 options</title>
+<title>Zythex hero</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--deep:#0A3D3E;--ink:#0B2A2C;--teal:#0E7F7A;--aqua:#8FD9CF;--mist:#EEF6F5;--muted:rgba(11,42,44,.64);--ease:cubic-bezier(.22,1,.36,1)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
-body{font-family:"Plus Jakarta Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:#F3F9F8;padding-bottom:96px;overflow-x:hidden}
+body{font-family:"Plus Jakarta Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:#F3F9F8;padding-bottom:24px;overflow-x:hidden}
 img{display:block;max-width:100%}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
@@ -97,9 +97,8 @@ h1 em{font-style:normal;color:var(--teal)}
 .o3 .lede{margin-left:auto;margin-right:auto}
 .o3 .ctas{justify-content:center}
 .big{position:relative;height:360px;width:100%;display:grid;place-items:center}
-.giant{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font-weight:800;letter-spacing:-.07em;line-height:.82;font-size:clamp(110px,34vw,300px);color:rgba(14,127,122,.07);-webkit-text-stroke:1.5px rgba(14,127,122,.3);user-select:none}
-.giant svg{display:block;width:min(96vw,1000px);height:auto}
-@media (max-width:899px){.giant svg{width:94vw}}
+.giant{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font-weight:800;letter-spacing:-.07em;line-height:.82;font-size:clamp(70px,21vw,250px);color:rgba(14,127,122,.07);-webkit-text-stroke:1.5px rgba(14,127,122,.3);user-select:none}
+.giant span{display:block}
 .duo{position:relative;z-index:1;display:flex;align-items:flex-end;justify-content:center;gap:2%;width:min(92%,520px)}
 .hv{position:relative}
 .hv.a{width:44%;z-index:2}.hv.b{width:38%;margin-bottom:-2%}
@@ -155,81 +154,14 @@ h1 em{font-style:normal;color:var(--teal)}
   <div class="cart">Cart <span>0</span></div>
 </div>
 
-<!-- OPTION 1 -->
-<section class="opt o1 on" id="o1" aria-label="Option 1: lab scene">
-  <div class="hero">
-    <div class="bg"><b></b><b></b><b></b></div>
-    <div class="beam"></div>
-    <div class="grid">
-      <div class="copy">
-        <span class="pill"><i>Sale</i>Buy one, get one free on every peptide</span>
-        <h1>Research peptides.<br><em>Verified by testing.</em></h1>
-        <p class="lede">Every batch independently tested. Every report publicly available.</p>
-        <div class="ctas"><a class="zb">Shop compounds <span>→</span></a><a class="zb2">Lab results</a></div>
-      </div>
-      <div class="visual">
-        <div class="stage">
-          <div class="shelf"></div><div class="edge"></div>
-          <div class="row">
-            <div class="vial" style="width:27%"><img src="img/zl-r3-10mg.webp" alt="ZL-R3 10 mg vial"><div class="refl"><img src="img/zl-r3-10mg.webp" alt=""></div><div class="contact"></div></div>
-            <div class="vial" style="width:34%"><img src="img/bpc-157-10mg.webp" alt="BPC-157 10 mg vial"><div class="refl"><img src="img/bpc-157-10mg.webp" alt=""></div><div class="contact"></div></div>
-            <div class="vial" style="width:27%"><img src="img/ghk-cu-50mg.webp" alt="GHK-Cu 50 mg vial"><div class="refl"><img src="img/ghk-cu-50mg.webp" alt=""></div><div class="contact"></div></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-  <p class="note"><b>1 · Lab scene.</b> The vials stand on a frosted glass shelf, with soft light from above and real reflections. A slow shine passes across the glass. Looks like a product photo.</p>
-</section>
-
-<!-- OPTION 2 -->
-<section class="opt o2" id="o2" aria-label="Option 2: proof up front">
-  <div class="hero">
-    <div class="bg"><b></b><b></b><b></b></div>
-    <div class="grid">
-      <div class="copy">
-        <span class="pill"><i>Sale</i>Buy one, get one free on every peptide</span>
-        <h1>Research peptides.<br><em>Verified by testing.</em></h1>
-        <p class="lede">Every batch independently tested. Every report publicly available.</p>
-        <div class="ctas"><a class="zb">Shop compounds <span>→</span></a><a class="zb2">Lab results</a></div>
-      </div>
-      <div class="visual">
-        <div class="stage" id="proof">
-          <div class="shelf"></div><div class="edge"></div>
-          <div class="row">
-            <div class="vial float" style="width:27%;--a:6px;--d:6.6s;--dl:-2s"><img src="img/zl-r3-10mg.webp" alt="ZL-R3 10 mg vial"></div>
-            <div class="vial float" style="width:34%;--a:8px;--d:6.5s"><img src="img/bpc-157-10mg.webp" alt="BPC-157 10 mg vial"></div>
-            <div class="vial float" style="width:27%;--a:6px;--d:6.8s;--dl:-4s"><img src="img/ghk-cu-50mg.webp" alt="GHK-Cu 50 mg vial"></div>
-          </div>
-          <div class="line l1"></div><div class="line l2"></div>
-          <div class="tag t1"><span class="k"><span class="dot"></span>ZL-R3</span><strong data-to="99.86">0.00%</strong>purity · RP-HPLC<br><span class="m">Lot R30011</span></div>
-          <div class="tag t2"><span class="k"><span class="dot"></span>BPC-157</span><strong data-to="99.56">0.00%</strong>purity · RP-HPLC<br><span class="m">Lot BPC0005</span></div>
-          <div class="tag t3"><span class="seal">✓</span>Every lot tested by Axiom Analytics</div>
-        </div>
-      </div>
-    </div>
-  </div>
-  <p class="note"><b>2 · Proof up front (my pick).</b> Glass tags show the real purity from your published reports, counting up when the page opens, plus who tested them. The numbers are real (BPC-157 lot BPC0005, ZL-R3 lot R30011). GHK-Cu has no purity number published yet, so it gets no tag.</p>
-</section>
-
 <!-- OPTION 3 -->
-<section class="opt o3" id="o3" aria-label="Option 3: one hero vial">
+<section class="opt o3 on" id="o3" aria-label="Hero">
   <div class="hero">
     <div class="bg"></div>
     <div class="grid">
       <div class="visual">
         <div class="big">
-          <div class="giant" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2160 510" preserveAspectRatio="xMidYMid meet"><g fill="#0E7F7A" fill-opacity=".08" stroke="#0E7F7A" stroke-opacity=".32" stroke-width="1.5" vector-effect="non-scaling-stroke" stroke-linejoin="round" fill-rule="evenodd" transform="translate(0 -116)">
-<path vector-effect="non-scaling-stroke" d="M40 156H287V219L137 428H288V501H30V438L180 229H40Z"/>
-<path vector-effect="non-scaling-stroke" d="M279 253H364L415 391L466 253H548L433 528Q408 588 344 588Q318 588 297 584V513Q351 524 366 493L370 484Z"/>
-<path vector-effect="non-scaling-stroke" d="M559 178H638V253H692V321H638V399Q638 438 692 429V499Q669 506 643 506Q559 506 559 424V321H533L559 259Z"/>
-<path vector-effect="non-scaling-stroke" d="M711 156H790V275Q820 247 866 247C921 247 958 287 958 347V501H876V366Q876 322 836 322Q791 322 791 372V501H711Z"/>
-<path vector-effect="non-scaling-stroke" d="M1234 402H1049C1060 450 1134 456 1158 413L1229 435C1207 481 1162 508 1102 508C1021 508 966 453 966 378C966 302 1023 247 1101 247C1188 247 1244 308 1234 402ZM1049 348H1154C1143 299 1062 299 1049 348Z"/>
-<path vector-effect="non-scaling-stroke" d="M1211 253H1310L1359 317L1409 253H1506L1412 374L1512 501H1409L1357 433L1305 501H1204L1303 375Z"/>
-<path vector-effect="non-scaling-stroke" d="M1567 330H1597V426H1656V453H1567ZM1694 453L1747 330H1776L1829 453H1796L1786 427H1735L1725 453ZM1745 402H1776L1761 364Z"/>
-<path vector-effect="non-scaling-stroke" d="M1870 330H1930C1977 330 1980 374 1957 388C1990 401 1986 453 1933 453H1870ZM1900 355V379H1927C1947 379 1947 355 1927 355ZM1900 403V428H1932C1954 428 1954 403 1932 403Z"/>
-<path vector-effect="non-scaling-stroke" d="M2115 344L2099 366C2084 354 2054 350 2054 363C2054 381 2119 371 2119 414C2119 462 2052 467 2018 437L2036 415C2053 431 2088 434 2088 419C2088 399 2023 412 2023 367C2023 326 2079 315 2115 344Z"/></g></svg>
-</div>
+          <div class="giant" aria-hidden="true"><span>ZYTHEX</span></div>
           <div class="spec s1"><b>99.56%</b>BPC-157 purity, lot BPC0005</div>
           <div class="spec s2"><b>2 for 1</b>on every peptide</div>
           <div class="duo">
@@ -245,36 +177,8 @@ h1 em{font-style:normal;color:var(--teal)}
       </div>
     </div>
   </div>
-  <p class="note"><b>3 · Two vials.</b> Your real BPC-157 and GHK-Cu photos float and sway gently, with light moving across the glass. No tilting, so they never look flat.</p>
 </section>
 
-<nav class="tabs" aria-label="Hero options">
-  <button aria-pressed="true" data-o="o1"><small>1</small>Lab scene</button>
-  <button aria-pressed="false" data-o="o2"><small>2</small>Proof</button>
-  <button aria-pressed="false" data-o="o3"><small>3</small>Two vials</button>
-</nav>
 
-<script>
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-function countUp(root){
-  root.querySelectorAll('[data-to]').forEach((el,i)=>{
-    const to = parseFloat(el.dataset.to);
-    if (reduce){ el.textContent = to.toFixed(2)+'%'; return; }
-    const t0 = performance.now() + 700 + i*250, dur = 1200;
-    el.textContent = '0.00%';
-    const tick = t => { const k = Math.min(1, Math.max(0,(t-t0)/dur)); el.textContent = (to*(1-Math.pow(1-k,3))).toFixed(2)+'%'; if (k<1) requestAnimationFrame(tick); };
-    requestAnimationFrame(tick);
-  });
-}
-function show(id){
-  document.querySelectorAll('.opt').forEach(s=>s.classList.toggle('on', s.id===id));
-  document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.o===id));
-  const p = document.getElementById('proof');
-  p.classList.remove('show');
-  if (id==='o2'){ requestAnimationFrame(()=>requestAnimationFrame(()=>{ p.classList.add('show'); countUp(p); })); }
-  scrollTo({top:0, behavior: reduce ? 'auto' : 'smooth'});
-}
-document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.o)));
-</script>
 </body>
 </html>
